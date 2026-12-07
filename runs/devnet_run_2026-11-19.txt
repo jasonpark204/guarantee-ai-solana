@@ -1,0 +1,33 @@
+Solana Playground client.ts 실행 기록 (devnet, 2026-11-19 퇴근 뒤)
+client.ts sha256 e6d7008bd95d0c597acafce76b5fe28e31c9ba7f0d1a97f69fd335643f226aec
+
+program 3Xt2VczMskvymWUzv8qMGfoQ1mERn6PFNN1FAutFA4Ug
+wallet A27vqc419FUbo7TpLC1BWgHuXoHEzP9v8JQQw4dZ9Kne 6.11780064 SOL
+mint CGcLhe5TVekRygFB9ygiGimFBCzBGX2ZdjE1qtqgJtag
+contract hash 65fe9dac213076d12f4edf7cef9b660f2b256f618610cacf8c5feab77078c0d2
+create_vault https://explorer.solana.com/tx/2zHYkRUKirZVJNqWYfjcE5YkYpC8xM4uyz6kkdaRVghFJL9z7kwcnsNjTiLT8ZzLVEJQMSZWuiDZ2cAk9YwD1AoU?cluster=devnet
+fund https://explorer.solana.com/tx/2x69tTuUtxXkQsc9GW2h7zSTThMoDDBnDWaLcXkkK65G3aCGpFvP8fXfh8ArAHCNEUXjZQx15QhzWggmFhoRTckL?cluster=devnet
+register_payee 수영강판(가상) https://explorer.solana.com/tx/5eyG8yv1YqsQ3ddZVGy78tKxMpVvenTaFgb2rzr9msAjXizuSkeK4pQ7oroBHpoe2Lc17WR1Pj2m5zk8TQfGtc42?cluster=devnet
+approve_kyc 수영강판(가상) https://explorer.solana.com/tx/5K3vAqPGz8nYFhNN5yv3WvFJ631KBaEaows5epTctii7oU6hxAipFz4pqTQSreZxFXNa7VNBbMjFMhzha5kqnSme?cluster=devnet
+register_payee 해솔엔진(가상) https://explorer.solana.com/tx/BVmJwEovvLHCh99vuhsnrdFb5bAXe8nwDV5sGG9SAa81grEkVdq2QPs2PnWGcmv1hKqdPcH9kBNtXm4RrByTQti?cluster=devnet
+approve_kyc 해솔엔진(가상) https://explorer.solana.com/tx/55TMghj28C81LPjSoKgjuHwWfQcX3cxsM3atwFkaqhN5zE7cbzVC6XbJ3kuQW5mK9YE4nbzo4hwNtBSJ4yt1bTpC?cluster=devnet
+register_payee 미음기자재(가상) https://explorer.solana.com/tx/3Bcfqey3bExBynnDTkSfgPJsdMLqbKQ3PzWkZNDGi6J1uTJGhQdyEzzceFLsmmCS2PShnTTfpUYrBccmkA5CRC4Q?cluster=devnet
+approve_kyc 미음기자재(가상) https://explorer.solana.com/tx/5baKHjpT2AEvr2ypcqXSZ2yDq5cLaxsujxTwy8vUwScZdwGgWKWrkTse1hEYhFUCqFZGN2YfQErGPJC1EXnYNhvC?cluster=devnet
+register_payee 다대인력(가상) https://explorer.solana.com/tx/32hRUfR7k4UxZ5rauo8aMG7XfR9Bh2UEFVvFFSrNv1Mxu1aQRyky7DAFhUQcqnd4X2KZdVt39i3vQBdR4sUaeL8H?cluster=devnet
+approve_kyc 다대인력(가상) https://explorer.solana.com/tx/3SWe5RR2CNNYh7naR4Mg2k2PiiD6jGShjyG4a1Ew5xxLL8vmRY3H5h5DEHJBxiGUDz5E8z3p6G78eQcDMDPMMLdF?cluster=devnet
+register_payee 명지상사(가상) https://explorer.solana.com/tx/556Qx8Us4H1Vj9R2tq52rfsyUsQr9Rs9VhuGeoWzsDR6RJWafZAZT9hCgDVa7dzWDiSx7tViYsichxLFsGBbiNaG?cluster=devnet
+1. request 수영강판(가상) 30억원 → 지급 reason=0 https://explorer.solana.com/tx/deUaan1kGnPCvX8Bghnb36oFh8QszWrwVFp6n9NWncJSgHCp4VEVhfnum14yjpmEcuWJMchVtw8cHjmgckzZwHY?cluster=devnet
+2. request 해솔엔진(가상) 25억원 → 거절 reason=6 https://explorer.solana.com/tx/oQKFyQHBHBuwFdJDv43DBMDYNx8HEAFFAP2oUERrSqH1k22Lo6g9SoSZmndSvAxyjsrbb88t789r5mfRFPZLcgJ?cluster=devnet
+3. request 명지상사(가상) 10억원 → 거절 reason=3 https://explorer.solana.com/tx/2owkWNZXB9vPjhNuLhVgoG1Ce2woixGZeVZXaRs8SrVJS4hSeJ7naLbL64EazApDc7FbghiLxnx1w7b18RYNVVGU?cluster=devnet
+4. request 다대인력(가상) 45억원 → 거절 reason=5 https://explorer.solana.com/tx/3EUoKzEd3Sxbkc7ob12urH1r9XZUDyRKHAUcA4AuJZ4Wue71tspfBbHGc9BYFPFyvQSsxp82WYpbMQ6oGZqA7hLS?cluster=devnet
+5. request 해솔엔진(가상) 25억원 → 지급 reason=0 https://explorer.solana.com/tx/2fdw3Zh4GYF356ACyLMS5ayGcAy16GgspKbc1zYR6kbuRUfBgMNGLiqynsiKbmQHPnKS7xcYLSD4d1DwyqmRqbF?cluster=devnet
+6. request 미음기자재(가상) 20억원 → 지급 reason=0 https://explorer.solana.com/tx/4hAgn9SsN7aYQhVy76fPcEBJCTNS6gfhjrFfeKSdUr4vPAThGnbGL4nozAjja3sh8DFHoHPZ88MTrNTEQFcCvR8t?cluster=devnet
+7. request 다대인력(가상) 15억원 → 지급 reason=0 https://explorer.solana.com/tx/3iu6x2MBFt9SoeJzqE2M7QBYQsEn8eBrryB2vCAbQMFzvAzD4CmTPRkKomim2mCnzjryqGSzrqDqguiM9YapjMLC?cluster=devnet
+8. flag_anomaly #6 https://explorer.solana.com/tx/5BbLgsRpxKicaAUackh2MM3jcrk1g8YKUk59g1fi5x5qS8W1cjMYXLUuBa4sczJxPHFbgw6mR2Sip2UFFgX5hpsS?cluster=devnet
+9. set_state hold #6 https://explorer.solana.com/tx/4PABAq7wi4LqTbrvFhsc1GPz14rvdDHEHyQSA3kC61oBVVn8YMWZ7Z5M6pidvWkoSWDhwXb1pmT8k1o5Jb8UtPyu?cluster=devnet
+10. request 다대인력(가상) 5억원 → 거절 reason=1 https://explorer.solana.com/tx/5bnNPtG11Fm8MPiEGnQjwbv6qYz4uLpebqm7Roe6ha4aKJ6NPAojSLPV5wTcxHM1Lz8Vemh6G3BP7v9S8NYjJCK4?cluster=devnet
+11. set_state active https://explorer.solana.com/tx/44WzTCFiaXdZo2SvVspLxKvK3XHgEx5iovQ3nuqMH7saT8qNRKZvF5yhFNJrY2MKQSTjHbbbwdfAvUFg53eEtibk?cluster=devnet
+12. request 수영강판(가상) 10억원 → 지급 reason=0 https://explorer.solana.com/tx/64JmafoGL5oL6Y881YUm9mtqjhSm2zgGXbZgn46uobQ9hhraEhhUkweg8Gi6LZHWKJT97uk7PBmZfJVGWCaLzy6J?cluster=devnet
+13. set_state locked https://explorer.solana.com/tx/4shpLBKyKibc3ceEv4XHu5JktwHc8rK8vkShbe3S5zEhPhrGX9Mx8xCFbwKkX9ZHttmdcWyMhuT14GrFaJsDaYHh?cluster=devnet
+14. request 수영강판(가상) 5억원 → 거절 reason=1 https://explorer.solana.com/tx/29rEve3vrF7QPD24x4YLd8XjoowKBHgQjnA5At8HXj2t9zjPmmL7UxqoAQcH7EdnxfdAudF4eRVBL1ugD2vnqv4q?cluster=devnet
+RESULT {"programId":"3Xt2VczMskvymWUzv8qMGfoQ1mERn6PFNN1FAutFA4Ug","vault":"DQuLTN6FuGws5HHsaWA2jPeydVWvngWztJCNCRyhh5c9","mint":"CGcLhe5TVekRygFB9ygiGimFBCzBGX2ZdjE1qtqgJtag","total":"20000000000","funded":"20000000000","executed":"10000000000","controlled":"8000000000","exposure":"12000000000","vaultBalance":"10000000000","segments":10,"rejected":5,"state":"locked"}

@@ -1,0 +1,345 @@
+[
+ {
+  "no": 1,
+  "step": 0,
+  "label": "결제 토큰 만들기",
+  "result": "",
+  "sig": "4UQTpK6Nxy7SUMPXX5KtBmmSh8tXXjwrsj7ductcPLbKqfEF19fXLJG4iD4yBshkQ9bccBtKRFCVEEk137hfZnkH"
+ },
+ {
+  "no": 2,
+  "step": 0,
+  "label": "계정 임대료용 SOL 나눠 주기",
+  "result": "",
+  "sig": "sDVmCGFbpap3QSDHxyvvxxXzpFdetk4BYkS9MYFK3z91sKTMaT48KQVbdWYRiRrnPRc5JBs9mrtKDSDWVUGd1YK"
+ },
+ {
+  "no": 3,
+  "step": 0,
+  "label": "토큰 계정 1/3",
+  "result": "",
+  "sig": "343RgVZ11ahXHGpYBwKKDkYP2WRVA7x6qdniipmqVwur5bbdCq8pyK48zXyFBqM7Nps2LcfUd6opwiwrZ5yMV92G"
+ },
+ {
+  "no": 4,
+  "step": 0,
+  "label": "토큰 계정 2/3",
+  "result": "",
+  "sig": "3FfmFMeJQ979gQGWsxYtHiFB87QAVE2RJSq2K9pU9gxM6uwBfKNbmHZX8c5jaQFjjGL81Vu4Gabn7y6sQCLfFeU3"
+ },
+ {
+  "no": 5,
+  "step": 0,
+  "label": "토큰 계정 3/3",
+  "result": "",
+  "sig": "4Z6V4UJFozwjq3kvZJkuvkVYhvggXHbyheNT6e7r2HNY8eLM4ohbRJHxKmTjK8tDCspxR5Nk7G6M8WNtt8vpd3kK"
+ },
+ {
+  "no": 6,
+  "step": 0,
+  "label": "시연용 토큰 지급(리스사 20억원, 투자자1 12억원, 기관 X 6억원, 선주 A 7,200만원)",
+  "result": "",
+  "sig": "DDyh7u6BVuDnLPoYZ3yMeHcFvToHAveD6GXqtiY7bf3dK6qiFHgepAJHHph67JdTCkR6TCEsNyZCttVLGCWmhCR"
+ },
+ {
+  "no": 7,
+  "step": 1,
+  "label": "금고 개설",
+  "result": "",
+  "sig": "4pdRazmQsoXeCi7pumRP73tB5a3aNsy1uHDdEd72DdbDZzUwUWGvLCnKd7hVUD2bWqxeMqdNB38ZnXgGrt8vFPbP"
+ },
+ {
+  "no": 8,
+  "step": 1,
+  "label": "선행 자금 20억원 예치",
+  "result": "",
+  "sig": "5pwnk4vgsMy6AkHiFFBjg969hVz4BZuqMNi2gJFVgJ24Ax7UxVePDg1mUMH5AB5fhG9qguhs4NKU8j4VGFSLn2Xz"
+ },
+ {
+  "no": 9,
+  "step": 1,
+  "label": "제작사 M 등록·KYC",
+  "result": "",
+  "sig": "4YHvLBLiTbgDJYhz7ZU9HACdBPsdxVJGsr8Fr6vgQ7VgSzYuY7yYe1DanSwDU1wb4LXskSPVEgtvC9Qswtx4dS7q"
+ },
+ {
+  "no": 10,
+  "step": 1,
+  "label": "설치팀 B 등록·KYC",
+  "result": "",
+  "sig": "3MsL9t2U1vMJo1LwrZ2x9roapXoc6beMXNnS7rQySQ6AUCzAd5WwvpYfGJC9egghH4hnHzLa6WGoVQXrfDetuxkR"
+ },
+ {
+  "no": 11,
+  "step": 1,
+  "label": "토큰 층 개설(단위가액 1만원, 발행인 D, 회수 계정 = 리스사)",
+  "result": "",
+  "sig": "3qhPWQpToVLFQsZocrZJxzEQ4UEfAHGbMkUMaKH2Z4keKK2AiLZXAEGQGNWQRdJSxnVQyXdKFvpXJ8k1QcXaDLBa"
+ },
+ {
+  "no": 12,
+  "step": 2,
+  "label": "지급 요청 설계 2억원",
+  "result": "지급 #0",
+  "sig": "524rRSu9bASu3GvxVCg9ceEtqBgceKcixzoVXyd7TVAMpSFZtWve5bbQ9E9WHZ7s7kR3dRevdZw872LcJZE3kZzh"
+ },
+ {
+  "no": 13,
+  "step": 2,
+  "label": "검사기관 K 확인(설계)",
+  "result": "",
+  "sig": "5ZPPRacZpNLQzP4oSAYo6X5zyqtWooaVrRtV2LP6LmgsEeBQsxBofRdLR6kENgoAV23rmEwDh7fthvoJ7qPUN8ZM"
+ },
+ {
+  "no": 14,
+  "step": 3,
+  "label": "지급 요청 제작 1차 4억원",
+  "result": "지급 #1",
+  "sig": "2YGigMjb6FdB43r1eAsWv2vZkE3jw1xok1uMPKzuQ8SPPSUYYY5bFNLZ1Yfj63FzyCct5dwM2M5iBJNsi4dUixih"
+ },
+ {
+  "no": 15,
+  "step": 3,
+  "label": "감리인 S 확인(제작 1차)",
+  "result": "",
+  "sig": "4ssr6mv78xRUXP6isiPxA23JXUVzzi4UHrZX3tuMS3Xq98erAoeXCDX9mUFgHygXZdGWqVrQcGig7MiwigZjeBNp"
+ },
+ {
+  "no": 16,
+  "step": 3,
+  "label": "지급 요청 제작 2차(증빙 없음) 4억원",
+  "result": "거절(사유 6) #2",
+  "sig": "4n72dKPLoaC7i1G8S5se8i9tKKKwRN11213WB3ubZxz3tFD2eG32AAk326LieJarGS4R7TEXND5tVnzN42YSVb1j"
+ },
+ {
+  "no": 17,
+  "step": 4,
+  "label": "지급 요청 제작 2차 4억원",
+  "result": "지급 #3",
+  "sig": "5ENpJAygaVuprF9zTw4EeEEJyDz8xkxNFu3aePv4p3dezF5mcTH4DLfZuEve7Y3VDnmo7wAijRYBGqdEYv1j2Z5Y"
+ },
+ {
+  "no": 18,
+  "step": 4,
+  "label": "감리인 S 확인(제작 2차)",
+  "result": "",
+  "sig": "2KuN1U1asisp4TZQaHw1bmNXS4K7QVdb6zuNSwJJUNNYDmtqrc7NA7gdPMxn5koErr1NpWKXv1psRtv9LSS8HWCg"
+ },
+ {
+  "no": 19,
+  "step": 4,
+  "label": "지급 요청 운송 2억원",
+  "result": "지급 #4",
+  "sig": "383PLRCpBVSndceS24A5psjLpV3dSoAAJFv9Eb3SNNetTzyfnfjh5Q8JWZcpay5Vq5JJG3V46f8G1W5Fc8AdiwNX"
+ },
+ {
+  "no": 20,
+  "step": 4,
+  "label": "선주 A 확인(운송)",
+  "result": "",
+  "sig": "rVTscEonF8PyD5rBL9HZcJJKiKNC6QffbeBFPXeY4at2SRwRd7RJQAEMFPEWMeEPRLwHtPSWotFjHjRZtvgxg3h"
+ },
+ {
+  "no": 21,
+  "step": 5,
+  "label": "지급 요청 설치 1차 3억원",
+  "result": "지급 #5",
+  "sig": "tM3aG6zMmmiuhpYgDgZ9XLyVSmqZHbEe3phg8vt4R24X6Up1TKX4idijrv9sj8FmTQMfW9xdgxvRPqx9ZiZGPTH"
+ },
+ {
+  "no": 22,
+  "step": 5,
+  "label": "이상 신호(설치 1차)",
+  "result": "",
+  "sig": "ntV2hS7pZHNpf4KtjCK4zctswbch9PWRUxTWBFsixQ9G8tq8SZ15jhniW6RTjTWbKDwuqadgPj1W2AGHWyjEeNr"
+ },
+ {
+  "no": 23,
+  "step": 5,
+  "label": "금고 보류(근거: 설치 1차)",
+  "result": "",
+  "sig": "2zrEEtE6YvJVvm6Kkh77UjVWRCjzCPDziGVxPvuGLN7cdDUpjX8n2sGPR86gzj3At1NDmkRXaC1TrhYrxNZEoRkb"
+ },
+ {
+  "no": 24,
+  "step": 5,
+  "label": "지급 요청 설치 2차(보류 중) 3억원",
+  "result": "거절(사유 1) #6",
+  "sig": "39FDV9cJfGueabPyTA8aqrYtWFPVx3MyxtX53m5KbDVFcBdA97VXRQXCjNhGXXM5o94tYEqnu1rgjZ95KacxXo2G"
+ },
+ {
+  "no": 25,
+  "step": 6,
+  "label": "금고 활성 복귀",
+  "result": "",
+  "sig": "5K9USpwERnJtiZ7VdjEFThkh52ryQFKcCDJWwWqasknwEStc2WFhPZw8PmXPAvunjor4E9VZXevHjkuhCJb5nr99"
+ },
+ {
+  "no": 26,
+  "step": 6,
+  "label": "감리인 S 확인(설치 1차)",
+  "result": "",
+  "sig": "3w7bdYQ6Nt6UEXkUA16LcS5dvHUYxy2B2PQM3QBH49D7Q8HxYbdenpeQGYq7hEwVYbnuD8QKCPbhmuAuNKzt5Yvs"
+ },
+ {
+  "no": 27,
+  "step": 6,
+  "label": "지급 요청 설치 2차 3억원",
+  "result": "지급 #7",
+  "sig": "4T9LcuGR7hZd7qCKFKJGmGmREzTeLzHU1WhZChQEw9yG1k9DZ74GoNd67sT7dMryv3cwcVn2Pw5gXe2Y53qSXK8i"
+ },
+ {
+  "no": 28,
+  "step": 6,
+  "label": "감리인 S 확인(설치 2차)",
+  "result": "",
+  "sig": "3hN3EVgWnP5XPDDa2WPEZtFXjV4WwxBa2xnMyj4PskY2AJCCBaS39cSHdJse8Rt9joNahRMEGLdvShBoA1izpYjU"
+ },
+ {
+  "no": 29,
+  "step": 6,
+  "label": "지급 요청 시운전 2억원",
+  "result": "지급 #8",
+  "sig": "2m5bFEq3CLZssai8CmAXxknatBumyLJEcms6wTMmBeDqSqx7kVPpfLuHJ2HMi69p25ogoMxQibTEmpV92FYCxzwa"
+ },
+ {
+  "no": 30,
+  "step": 6,
+  "label": "검사기관 K 확인(시운전)",
+  "result": "",
+  "sig": "53MhEsvbHJpanw9zNuh3uP9THGQJaVSSwMeuaJq4XwPFUiCkUQgFZFkJMLsXHAic62s2X2U1RK4yHLBuoCkQYaRB"
+ },
+ {
+  "no": 31,
+  "step": 7,
+  "label": "발행 단위 A 발행",
+  "result": "",
+  "sig": "5YZ9vzDmT3dqKDoexw3hSDdFtVb3zswRKdHwznsry9s6mGexg56VJF397wbxuDa4t9Pb39VmFgHyHKDXqj6ojPkf"
+ },
+ {
+  "no": 32,
+  "step": 8,
+  "label": "발행 단위 B 발행",
+  "result": "",
+  "sig": "553Me9DDdcYG9wfweuapSi3jz1BcFpNCTx1RQjDCXTNfs5daKCFKWt4NogpLonVvvVxj5yMhEktodg8GmHpPuHq"
+ },
+ {
+  "no": 33,
+  "step": 8,
+  "label": "확인된 원가를 넘는 추가 발행 시도(설치 3억원)",
+  "result": "체인 거절(오류 6015)",
+  "sig": "3SNwsHaHC4G1WvHhLibwcHQvuFb3ettCuX9ChFQFCMf8HkHuUEFpGMFsvY53nd6M47MLdfsvq8BFiYqTPiQUNG2M"
+ },
+ {
+  "no": 34,
+  "step": 9,
+  "label": "A 50,000개 이전",
+  "result": "",
+  "sig": "4m1r2RFLidN7DqjWvobiiGSsCGH3iedgsvNiB8e6DPiTf1K2vBQfAmKhBZNyshsakdbF5Cpbk9LEs2SdMqi4Zng9"
+ },
+ {
+  "no": 35,
+  "step": 9,
+  "label": "B 12,000개 이전",
+  "result": "",
+  "sig": "3Pzd9yzi94cg6kQYvvsDY5oqx7B2z74Na7MKwu4h7eVETAT7Yvs8ECvgsL2JYZzfUEtWu4ZxAT9494Zhd1V6AVkY"
+ },
+ {
+  "no": 36,
+  "step": 10,
+  "label": "리스료 3,600만원 입금",
+  "result": "",
+  "sig": "2889scMwLvuSG7XHhPeSmjzvSh4KYtHGqSB1AD4ErzbpYJGKG5LfEfU6Rqr6jCuxtTQEqC1EknCMyTDz1PjkVNFJ"
+ },
+ {
+  "no": 37,
+  "step": 10,
+  "label": "A 분배 2,400만원",
+  "result": "",
+  "sig": "5gwT6xTvugV97sVfB39aBJS1SD92vMVKet2p7KLxsurhDQxLH1epdNNP7yHmwgJWLiVbfedGbyJX5e6wbthxJwCX"
+ },
+ {
+  "no": 38,
+  "step": 10,
+  "label": "B 분배 1,200만원",
+  "result": "",
+  "sig": "2XPQeBUwjYJwnGBbREuPWZXJh63R8MpdnBUL8DVXgN9UQnt7FFoh9TMo6U2Vi6mYSE3oVqq1HPsaNPEJ1PexxqWD"
+ },
+ {
+  "no": 39,
+  "step": 11,
+  "label": "설치 1차 대금 1.5억원 반환",
+  "result": "",
+  "sig": "48iNG3iNFDqA6TftZJpt8UNMwhYodE4fE691UoYUt5cKTiPy9GETSjBoM4d5EYzgWHdYjrwevdph9LA5Fr4Jbp9W"
+ },
+ {
+  "no": 40,
+  "step": 12,
+  "label": "설치 2차 확인 철회",
+  "result": "",
+  "sig": "64qjjfJRVPaoGoLADP9Dg3hFSZ6xp54Hb8G5a1dnDtsnSw7yfr5oHgLWZVNDoJ6xxqEfXLvUUySeJw6e9poE2Dyx"
+ },
+ {
+  "no": 41,
+  "step": 13,
+  "label": "투자자2의 B 보유 계정 열기",
+  "result": "",
+  "sig": "5PE6jii2wCAXSPZe79Ubrvxvu8EEh2NX9DQCq5caJKPrfu8hDGC7UnJNjWDWHS8McmYuX1iPuvwUrKg1Xk8NsVNT"
+ },
+ {
+  "no": 42,
+  "step": 13,
+  "label": "B 30,000개 이전 시도",
+  "result": "체인 거절(오류 6021)",
+  "sig": "3Y8upNDCLEu8u9Adhd2QkGr4uz7dRDrfm47ejtcr6HKvK8WhZp6LZchpZK4Q7KTXHwQz1v1BJDafyY7NByhgqAg2"
+ },
+ {
+  "no": 43,
+  "step": 13,
+  "label": "B 20,000개 이전",
+  "result": "",
+  "sig": "5wcmobVy9yaKAZWctA4kA82JV4PQoNq5RFXcRAq2mCvWv5XtWpThowmHpaEQnpuUgdpijg3ebiwDUCjLq7Bgmcgp"
+ },
+ {
+  "no": 44,
+  "step": 14,
+  "label": "리스료 3,600만원 입금",
+  "result": "",
+  "sig": "49UUc7WNHwtshmKGYzUj6zizHnTJnFVrn1Qq1xR7r6hTeyGuJ8T432oSic9pNhUwfHZhczK1uq7ydbCiPfxwrGv5"
+ },
+ {
+  "no": 45,
+  "step": 14,
+  "label": "A 분배 2,400만원",
+  "result": "",
+  "sig": "saoahUxLiZzRTzxcUoRn5WmS4Hnhj9WscYPirCXiU8EknezEet1x6zCK4RtKogxzUCZSX8pAGww8xeUEY5ggXGZ"
+ },
+ {
+  "no": 46,
+  "step": 14,
+  "label": "B 분배 1,200만원",
+  "result": "",
+  "sig": "3aYpdkrRgdrABHKphiPdt82kCgu8biUonA4ZN5t7HbuJHdE7qCL321GcmVJ99BN1ybHCjcnncZLKGNFqUVRtB6EY"
+ },
+ {
+  "no": 47,
+  "step": 15,
+  "label": "감리인 S 재확인(설치 2차)",
+  "result": "",
+  "sig": "52Jp5yVwAZYJqL5CWHwXHNTousJSNuT4h8j3oRZQJcerhZbR6EszDyDP8XWYvEsyiLanHgHgpn8Kq4udQ2p26cmp"
+ },
+ {
+  "no": 48,
+  "step": 15,
+  "label": "재확인 반영(B 이전 제한 해제)",
+  "result": "",
+  "sig": "5VBkXgqP2yypRHjrMeC8uZtZdGexTUikUKHdVp8fojtkTeYJPm6AwnQLWDb3YuDWkS5GAhxCm5pXrDCtu9XrFKa7"
+ },
+ {
+  "no": 49,
+  "step": 15,
+  "label": "미뤄 둔 분배금 지급",
+  "result": "",
+  "sig": "MhcvXDWvUyryyj8xBtQg2RAtmQi56n1UtNDpNmscDGc5KAdfzzdEmfZBxB2cAFXnynqpmuASfKsjSTcpuE85RNv"
+ }
+]

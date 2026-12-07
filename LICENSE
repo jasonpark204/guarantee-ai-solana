@@ -1,0 +1,16 @@
+Copyright (c) 2026 박재성. All rights reserved.
+
+이 저장소의 코드와 문서는 검토와 열람을 위해 공개합니다.
+열람, 실행, 검토 목적의 복제는 허락합니다. 그 밖의 사용, 수정, 배포, 상업적 이용은
+권리자의 서면 허락이 필요합니다.
+
+이 코드가 구현하는 방법과 시스템은 대한민국 등록특허 제10-3048854호
+(프로젝트 자금의 스마트 컨트랙트 기반 집행 관리 시스템)의 보호를 받습니다.
+코드 열람이나 실행의 허락은 특허 실시의 허락을 포함하지 않습니다.
+
+The code and documents in this repository are published for review and reference.
+Viewing, running and copying for review purposes are permitted. Any other use,
+modification, distribution or commercial use requires the written permission of
+the rights holder. The methods and systems implemented here are protected by
+Korean Patent No. 10-3048854. Permission to view or run this code does not grant
+a license under the patent.

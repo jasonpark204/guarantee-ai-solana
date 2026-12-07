@@ -1,0 +1,21 @@
+{
+  "name": "contract-vault-demo",
+  "version": "1.0.0",
+  "description": "계약별 선금 금고 Solana 데모 화면",
+  "main": "index.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "xcheck": "node test/xcheck.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.28.2"
+  },
+  "type": "module",
+  "private": true
+}

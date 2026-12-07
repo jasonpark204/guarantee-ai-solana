@@ -1,0 +1,21 @@
+[package]
+name = "contract_vault"
+version = "0.1.0"
+description = "계약별 선금 금고 - 등록특허 제10-3048854호 실시 데모"
+edition = "2021"
+license = "Proprietary"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "contract_vault"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+
+[dependencies]
+anchor-lang = "0.29.0"
+anchor-spl = "0.29.0"

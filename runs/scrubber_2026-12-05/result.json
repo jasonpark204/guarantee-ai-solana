@@ -1,0 +1,14 @@
+{
+ "runId": "scrubber-1",
+ "vaultProgram": "3Xt2VczMskvymWUzv8qMGfoQ1mERn6PFNN1FAutFA4Ug",
+ "wallet": "A27vqc419FUbo7TpLC1BWgHuXoHEzP9v8JQQw4dZ9Kne",
+ "mint": "4Kq4viVrv1nEBhvgRXhKGCvY5pDi9sAzGMU5e2V8rb2U",
+ "vault": "EpUPxT7pFVXdC85XfgZzdPqXUxAp8bbZ2SdqgZxNV46H",
+ "vaultExecuted": 2000000000,
+ "vaultBalance": 150000000,
+ "recovered": 1800000000,
+ "checks": 38,
+ "bad": 0,
+ "tokenLayerProgram": "2TPWvTAZb56eRjvTUJfkakqa7NMABpUMsactGQmpYpKW",
+ "note": "금액 단위는 원(테스트 토큰 1단위 = 1원). 토큰 층의 내부 계정 구조는 출원공개 전이라 싣지 않았다."
+}
