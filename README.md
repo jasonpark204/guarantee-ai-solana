@@ -1,15 +1,51 @@
 # Guarantee.ai · 계약 대금 금고 (Solana)
 
-**계약서대로 대금이 흐르게 하고, 남은 위험만 보증기관에 잇습니다.**
+**계약 대금이 토큰으로 결제되면, 금융기관은 사후 서류가 아니라 자금 흐름을 실시간으로 봅니다.**
 
-블록체인의 장점을 끝까지 살려 전통 금융기관을 잇고, 성실한 사람에게 더 많은 금융 기회를 엽니다.
+선금은 약정 용도로만 집행되고, 용도 이탈은 발주자와 금융기관에 즉시 드러납니다. 정보 비대칭이 줄어든 만큼 보증과 여신이 늘어납니다. 블록체인의 장점을 끝까지 살려 전통 금융기관을 잇고, 성실한 사람에게 더 많은 금융 기회를 엽니다. 보증은 보증기관이 합니다.
 
 > 금고 층은 등록특허 제10-3048854호의 실시예입니다. 개인 연구이며 재직 회사와 무관합니다.
-> 발표 덱의 「볼트」, 「볼트 레이어」, 「토큰 레이어」는 이 저장소의 「금고」, 「금고 층」(`contract_vault`), 「토큰 층」과 같은 것입니다. 12.05 실행 기록(`RUN.md`)의 「확인된 원가」, 「완충」, 「확인 철회」, 「멈춘 몫」은 덱의 「검증 원가」, 「초과담보(OC)」, 「확인 취소」, 「이전이 제한된 몫」입니다.
+> 발표 덱의 「볼트」, 「볼트 레이어」, 「토큰 레이어」는 이 저장소의 「금고」, 「금고 층」(`contract_vault`), 「토큰 층」과 같은 것입니다. 12.05 실행 기록(`RUN.md`)의 「확인된 원가」, 「완충」, 「확인 철회」, 「멈춘 몫」은 덱의 「검증 원가」, 「초과담보(OC)」, 「확인 취소」, 「이전이 제한된 몫」입니다. 이 저장소의 「위험노출액」은 덱·홈페이지 데모의 「미통제 금액」과 같은 값입니다.
+
+**바로 가기** · [3분에 확인하기](#3분에-확인하기) · [구조 한눈에](#구조-한눈에) · [자주 받는 질문](#자주-받는-질문) · [기대 효과](#기대-효과) · [devnet 실행 기록](#devnet-실행-기록) · [한계](#한계-정직하게) · [For reviewers (English)](#for-reviewers-english)
+
+## 3분에 확인하기
+
+설치 없이 Solana Explorer에서 바로 볼 수 있는 12.05 실행(스크러버 개조 20억원)의 거래입니다. 번호는 [`RUN.md`](runs/scrubber_2026-12-05/RUN.md)의 거래 번호입니다.
+
+| 확인할 것 | 거래 | 볼 곳 |
+|---|---|---|
+| 조건을 통과한 지급만 나간다 | [12번](https://explorer.solana.com/tx/524rRSu9bASu3GvxVCg9ceEtqBgceKcixzoVXyd7TVAMpSFZtWve5bbQ9E9WHZ7s7kR3dRevdZw872LcJZE3kZzh?cluster=devnet) | 설계 2억원이 금고에서 협력사 지갑으로 |
+| 무증빙 요청은 돈이 나가지 않고 사유만 남는다 | [16번](https://explorer.solana.com/tx/4n72dKPLoaC7i1G8S5se8i9tKKKwRN11213WB3ubZxz3tFD2eG32AAk326LieJarGS4R7TEXND5tVnzN42YSVb1j?cluster=devnet) | 거래는 **성공**, 토큰 이동 없음. 사유 코드 6은 지급구간 계정에 기록 |
+| 공정 확인은 확인 주체의 별도 거래로 남는다 | [13번](https://explorer.solana.com/tx/5ZPPRacZpNLQzP4oSAYo6X5zyqtWooaVrRtV2LP6LmgsEeBQsxBofRdLR6kENgoAV23rmEwDh7fthvoJ7qPUN8ZM?cluster=devnet) · [15번](https://explorer.solana.com/tx/4ssr6mv78xRUXP6isiPxA23JXUVzzi4UHrZX3tuMS3Xq98erAoeXCDX9mUFgHygXZdGWqVrQcGig7MiwigZjeBNp?cluster=devnet) · [20번](https://explorer.solana.com/tx/rVTscEonF8PyD5rBL9HZcJJKiKNC6QffbeBFPXeY4at2SRwRd7RJQAEMFPEWMeEPRLwHtPSWotFjHjRZtvgxg3h?cluster=devnet) | 검사기관, 감리인, 선주의 확인 |
+| 이상 신호와 보류가 체인에 바로 남는다 | [22번](https://explorer.solana.com/tx/ntV2hS7pZHNpf4KtjCK4zctswbch9PWRUxTWBFsixQ9G8tq8SZ15jhniW6RTjTWbKDwuqadgPj1W2AGHWyjEeNr?cluster=devnet) · [23번](https://explorer.solana.com/tx/2zrEEtE6YvJVvm6Kkh77UjVWRCjzCPDziGVxPvuGLN7cdDUpjX8n2sGPR86gzj3At1NDmkRXaC1TrhYrxNZEoRkb?cluster=devnet) · [24번](https://explorer.solana.com/tx/39FDV9cJfGueabPyTA8aqrYtWFPVx3MyxtX53m5KbDVFcBdA97VXRQXCjNhGXXM5o94tYEqnu1rgjZ95KacxXo2G?cluster=devnet) | 보류 중 요청은 사유 1로 거절 |
+| 검증 원가를 넘는 발행은 체인이 거절한다 | [33번](https://explorer.solana.com/tx/3SNwsHaHC4G1WvHhLibwcHQvuFb3ettCuX9ChFQFCMf8HkHuUEFpGMFsvY53nd6M47MLdfsvq8BFiYqTPiQUNG2M?cluster=devnet) | 거래 **실패**, 오류 6015 |
+| 리스료가 금고로 들어와 지분대로 분배된다 | [36번](https://explorer.solana.com/tx/2889scMwLvuSG7XHhPeSmjzvSh4KYtHGqSB1AD4ErzbpYJGKG5LfEfU6Rqr6jCuxtTQEqC1EknCMyTDz1PjkVNFJ?cluster=devnet) · [37번](https://explorer.solana.com/tx/5gwT6xTvugV97sVfB39aBJS1SD92vMVKet2p7KLxsurhDQxLH1epdNNP7yHmwgJWLiVbfedGbyJX5e6wbthxJwCX?cluster=devnet) · [38번](https://explorer.solana.com/tx/2XPQeBUwjYJwnGBbREuPWZXJh63R8MpdnBUL8DVXgN9UQnt7FFoh9TMo6U2Vi6mYSE3oVqq1HPsaNPEJ1PexxqWD?cluster=devnet) | 3,600만원 → 2,400만원·1,200만원 |
+| 제한된 몫은 이전되지 않고, 미룬 분배금은 해소 뒤 지급된다 | [42번](https://explorer.solana.com/tx/3Y8upNDCLEu8u9Adhd2QkGr4uz7dRDrfm47ejtcr6HKvK8WhZp6LZchpZK4Q7KTXHwQz1v1BJDafyY7NByhgqAg2?cluster=devnet) · [49번](https://explorer.solana.com/tx/MhcvXDWvUyryyj8xBtQg2RAtmQi56n1UtNDpNmscDGc5KAdfzzdEmfZBxB2cAFXnynqpmuASfKsjSTcpuE85RNv?cluster=devnet) | 오류 6021, 이연분 500만원 지급 |
+
+웹에서 보려면 `demo/index.html`을 열어 「Solana devnet · 실제 기록 보기」를 누르거나(11.19 금고), https://guarantee.ai.kr/demo/ 를 엽니다.
+
+## 구조 한눈에
+
+```mermaid
+flowchart LR
+  O["발주자"] -- "선금 예치" --> V[("계약별 금고<br/>PDA")]
+  C["수급자"] -- "지급 요청과 증빙 참조값" --> V
+  V -- "조건 7종 통과" --> P["협력사 지갑<br/>KYC 완료"]
+  V -- "지급, 거절, 보류를 사유와 함께" --> R[("집행 기록")]
+  K["확인 주체<br/>검사기관, 감리, 선급"] -- "확인 서명" --> R
+  R --> G["보증기관"]
+  R --> B["은행"]
+  R --> S["신탁, 증권사"]
+```
+
+- **금고가 하는 일**: 용도, 용도별 한도, 집행 기간, 수취처를 조건으로 고정하고, 요청마다 판정해 지급하거나 사유를 남깁니다. 이상 징후가 있으면 보류·잠금으로 잔액을 보전합니다.
+- **금고가 하지 않는 일**: 공정을 검사하지 않고, 보증을 하지 않습니다. 확인은 확인 주체가, 보증은 보증기관이 합니다.
+- **금융기관이 얻는 것**: 같은 기록을 직접 읽습니다. 은행은 대출과 지급보증에, 보증기관은 한도와 요율에, 신탁·증권사는 발행 한도(검증 원가)에 씁니다.
 
 ## 30초 요약
 
-- **한 문장.** 계약 하나마다 금고 하나. 조건을 모두 통과한 지급만 나가고, 거절도 사유와 함께 체인에 남습니다. 지급마다 위험노출액이 체인에서 바로 읽힙니다.
+- **한 문장.** 계약 하나마다 금고 하나. 조건을 모두 통과한 지급만 나가고, 거절도 사유와 함께 체인에 남습니다. 지급마다 위험노출액(금고가 아직 통제하지 못한 돈)이 체인에서 바로 읽힙니다.
 - **보증기관에 주는 숫자.** 위험노출액 = 총 예산 − Σ(지급액 × 통제계수). 보증기관과 은행은 이 숫자로 한도와 요율을 정합니다. Guarantee.ai는 돈을 맡지 않고, 보증을 팔거나 중개하지 않습니다.
 - **devnet 실행 두 번.**
   - 2026-11-19: 금고 층 단독, 조선기자재 선금 200억원 14단계, 거래 25건.
@@ -41,6 +77,54 @@
 계약 대금은 선금으로 먼저 나가고, 계약 밖으로 새면 공정이 멈추고 협력사 대금이 끊깁니다. 2026년 7월부터 국내 공공계약은 선금의 일부를 먼저 주고 이행이 확인되면 나머지를 줍니다. 남은 질문은 그 확인을 누가, 언제 하느냐입니다.
 
 이 금고는 돈이 움직이는 순간에 확인합니다. 그리고 그 결과를 보증기관과 은행이 쓰는 숫자(위험노출액)로 남깁니다. 계약담당공무원이 선금 사용내역과 하수급 배분을 증빙 서류로 대조하던 일도 금고 기록 조회로 할 수 있어, 확인 업무가 줄어듭니다(그 기록을 확인 자료로 인정하는 규정은 아직 없습니다).
+
+## 자주 받는 질문
+
+**에스크로는 흔하지 않나요?**
+흔합니다. 차이는 집행 기록을 보증기관과 은행의 심사에 연결한 데 있습니다. 조건부 지급에서 끝나지 않고, 거절·보류·확인까지 금융기관이 직접 읽는 기록으로 남깁니다.
+
+**위험노출액이 줄면 보증 위험이 없어지나요?**
+아닙니다. 위험노출액은 「금고가 아직 통제하지 못한 돈」을 세는 보수적 지표일 뿐입니다. 조건대로 지급됐더라도 공사가 끝나지 않을 위험, 하자, 확인이 거짓일 위험은 남고, 그 잔여 위험을 보증기관이 인수합니다. 금고가 바꾸는 것은 사고가 났을 때의 손실 크기와, 문제를 알게 되는 시점입니다. 금고 잔액도 사고 때 환급 재원이 되는지 법적 구성이 확정되기 전에는 노출에 넣어 셉니다.
+
+**오라클·검수·감리 대책이 있나요? 증빙이 가짜면요?**
+세 겹으로 답합니다.
+1. 역할 분리: 금고는 검사하지 않습니다. 금고가 보는 것은 증빙 참조값(32바이트 해시)이 붙었는지이고, 공정 확인은 수급인이 아닌 확인 주체(검사기관, 감리, 선급)의 서명으로 받습니다. 토큰 층은 확인이 붙은 지급만 검증 원가로 셉니다.
+2. 책임 추적: 누가 언제 무엇을 확인했는지가 거래로 남아 바꿀 수 없습니다(위 표의 13·15·20번).
+3. 잔여 위험은 보증: 그래도 확인이 거짓일 위험은 남고, 그 몫을 보증기관이 인수합니다. 그래서 금고만으로 끝나지 않고 보증이 붙습니다.
+
+12.05 실행의 확인 주체는 가상 역할입니다.
+
+**Guarantee.ai는 보증회사인가요?**
+아닙니다. 돈을 맡지 않고, 보증을 팔거나 중개하지 않습니다. 보증할지와 요율은 보증기관이 정합니다.
+
+**토큰 층 소스는 왜 없나요?**
+특허출원 중이고 출원공개 전입니다. 프로그램 주소, 실행 기록, 결과만 공개했습니다. 금고 층은 등록특허의 실시예라 소스까지 공개합니다.
+
+**메인넷은 언제인가요?**
+외부 보안 감사, 운영 키 다중 서명, 업그레이드 권한 정리가 먼저입니다. 그 뒤 계약 한 건을 시험 토큰으로 시범 운영하는 것이 다음 단계입니다(제안 단계, 정해진 상대 없음).
+
+## 기대 효과
+
+계량한 수치는 없고, 구조에서 기대하는 효과입니다. 금고 기록을 확인 자료로 인정하는 규정은 아직 없습니다.
+
+| 효과 | 왜 생기는가 |
+|---|---|
+| 선금 유용 차단 | 선금이 등록한 협력사와 허용된 용도로만 집행됩니다 |
+| 허수 입찰 배제 | 선금 수령만 노린 입찰은 실익이 없어집니다 |
+| 보조금 부정수급 차단 | 같은 구조를 보조금 집행에 쓰면 목적 외 사용이 집행 단계에서 막혀 사후 환수 부담이 줄어듭니다(제안 단계) |
+| 프로젝트 금융의 적기성 | 보증·대출 심사가 집행 기록을 그대로 써서 자금이 공정에 맞춰 공급됩니다 |
+| 하도급 대금 보호 | 협력사 지갑 직접 지급으로 체불과 연쇄 부도 위험이 줄어듭니다 |
+| 성실 기업의 금융 비용 절감 | 검증된 이행 실적으로 보증료와 담보 부담이 가벼워집니다 |
+| 행정·감사 비용 절감 | 사용내역과 하수급 배분 확인을 서류 대신 기록 조회로 합니다 |
+
+## 확장 방향
+
+데모 범위 밖이고 설계 방향입니다. 출원 전이거나 출원공개 전인 구성은 효과만 적습니다.
+
+- **리스료 납부**: 토큰증권의 품질은 리스료를 내는 수요처의 신용이 정합니다. 수요처가 받을 대금에서 리스료를 우선 충당하고, 다음 회차분을 적립하고, 부족하면 보증기관과 증권사에 즉시 알립니다. 리스료 수납과 지분 분배는 12.05 실행에 있습니다(36~38번, 44~46번).
+- **토큰증권에 닿는 세 지점**: 발행 전에는 공정 확인이 선매입 자금 대출의 인출 조건이 되고, 발행 때는 청약 대금을 확인된 공정만큼만 집행하며, 운영 중에는 수요처가 다른 계약에서 받는 대금을 리스료에 연결합니다.
+- **AI 에이전트 경제**: 에이전트가 기업을 대신해 결제할 때 위임 범위(용도·한도·수취처)를 금고 조건으로 고정하면, 범위 밖 지출은 집행되지 않고 금융기관은 그 거래에 보증과 여신을 붙일 근거를 얻습니다(특허출원 중).
+- **수출 대금과 공공 조달**: 스테이블코인으로 받은 수출 대금, 원화 토큰으로 집행되는 정부 발주 선금에 같은 금고를 씁니다. 국내 규정 정비가 전제입니다.
 
 ## 부산과의 연관성
 
@@ -178,9 +262,17 @@ devnet이 새 배포에 sBPF v3 형식을 요구하면, Anchor CLI로 v3 빌드�
 
 **Why.** To make the most of what blockchains do well to connect traditional financial institutions, and to open more financial opportunities to people who honour their contracts.
 
+**The point.** When contract payments settle in tokens, guarantors and banks can monitor fund flows in real time instead of reviewing paperwork after the fact. Advances are disbursed only for their contracted purpose, any deviation is visible to the buyer and the lenders at once, and as information asymmetry narrows, more guarantee and credit capacity follows.
+
 **What it is.** One Solana vault per contract. Payments leave only when all vault conditions pass; rejections are recorded onchain with a reason code instead of reverting; every payment segment carries a control coefficient, so the remaining risk exposure (total budget − controlled amount) is readable onchain. Guarantors and banks can set limits and premiums from that number. Guarantee.ai is designed to hold no funds (the demo upgrade authority is not yet revoked) and does not sell or broker guarantees; any cover is written by guarantors.
 
 **Evidence.** Two devnet runs: (1) vault layer alone, 14-step shipbuilding-supplier scenario, 25 transactions, 2026-11-19; (2) vault layer plus token layer, 15-step scrubber retrofit scenario (KRW 2.0bn), 49 transactions (including two lease-payment receipts of KRW 36m, each distributed pro rata), 38/38 onchain checks, 2026-12-05. Rust unit tests 7/7; instruction encoding in the web demo matches Rust serialization byte-for-byte (7/7).
+
+**Verify in three minutes.** See the table in [3분에 확인하기](#3분에-확인하기): a passing payment (tx 12), an undocumented request recorded as a successful transaction with reason code 6 and no token movement (tx 16), verifier confirmations as separate transactions (tx 13, 15, 20), an over-issuance rejected onchain with error 6015 (tx 33), and a lease payment received and distributed pro rata (tx 36–38).
+
+**Does lower exposure mean no guarantee risk?** No. Exposure only counts money the vault does not yet control. Non-completion, defects and false confirmation remain, and that residual risk is what a guarantor takes on. The vault changes how large a loss can get and how early a problem is seen.
+
+**Oracle, inspection, supervision.** The vault does not inspect. It checks that a 32-byte evidence reference is attached; progress is confirmed by a verifier other than the contractor (inspector, supervisor, classification society), and the token layer counts only confirmed payments as verified cost. Who confirmed what, and when, stays onchain. The risk that a confirmation is false remains, and that is the guarantor's part.
 
 **Scope of disclosure.** The vault layer implements Korean Patent No. 10-3048854 and is published here for review. The token layer is patent pending; only its program address, run log and outcomes are published (issuance capped at verified cost; a defect amount is absorbed first by the over-collateral as a first-loss buffer, and only the excess is restricted, released once the repair is confirmed).
 
