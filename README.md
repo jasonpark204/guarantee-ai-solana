@@ -7,7 +7,16 @@
 > 금고 층은 등록특허 제10-3048854호의 실시예입니다. 개인 연구이며 재직 회사와 무관합니다.
 > 발표 덱의 「볼트」, 「볼트 레이어」, 「토큰 레이어」는 이 저장소의 「금고」, 「금고 층」(`contract_vault`), 「토큰 층」과 같은 것입니다. 12.05 실행 기록(`RUN.md`)의 「확인된 원가」, 「완충」, 「확인 철회」, 「멈춘 몫」은 덱의 「검증 원가」, 「초과담보(OC)」, 「확인 취소」, 「이전이 제한된 몫」입니다. 이 저장소의 「위험노출액」은 덱·홈페이지 데모의 「미통제 금액」과 같은 값입니다.
 
-**바로 가기** · [3분에 확인하기](#3분에-확인하기) · [구조 한눈에](#구조-한눈에) · [자주 받는 질문](#자주-받는-질문) · [기대 효과](#기대-효과) · [devnet 실행 기록](#devnet-실행-기록) · [한계](#한계-정직하게) · [For reviewers (English)](#for-reviewers-english)
+## 권리
+
+| 층 | 권리 상태 | 이 저장소에 공개한 범위 |
+|---|---|---|
+| **금고 층** (`programs/contract_vault`) | **등록특허 제10-3048854호** 「프로젝트 자금의 스마트 컨트랙트 기반 집행 관리 시스템」 (대한민국, 2026.11.11 등록) | 소스, 시험, devnet 실행 기록 |
+| 토큰 층 | 특허출원 중(출원공개 전) | 프로그램 주소, 실행 기록, 결과만 |
+
+금고 층은 등록된 권리의 실시예입니다. 코드 열람이나 실행의 허락은 특허 실시의 허락을 포함하지 않습니다([`LICENSE`](LICENSE)). 공공 발주기관에는 무상 실시를 허락하는 방침이고, 시스템을 구축·운영하는 사업자와 금융기관은 협의 대상입니다.
+
+**바로 가기** · [권리](#권리) · [3분에 확인하기](#3분에-확인하기) · [구조 한눈에](#구조-한눈에) · [자주 받는 질문](#자주-받는-질문) · [기대 효과](#기대-효과) · [devnet 실행 기록](#devnet-실행-기록) · [한계](#한계-정직하게) · [For reviewers (English)](#for-reviewers-english)
 
 ## 3분에 확인하기
 
@@ -45,6 +54,7 @@ flowchart LR
 
 ## 30초 요약
 
+- **권리.** 금고 층은 등록특허 제10-3048854호의 실시예이고, 토큰 층은 특허출원 중입니다.
 - **한 문장.** 계약 하나마다 금고 하나. 조건을 모두 통과한 지급만 나가고, 거절도 사유와 함께 체인에 남습니다. 지급마다 위험노출액(금고가 아직 통제하지 못한 돈)이 체인에서 바로 읽힙니다.
 - **보증기관에 주는 숫자.** 위험노출액 = 총 예산 − Σ(지급액 × 통제계수). 보증기관과 은행은 이 숫자로 한도와 요율을 정합니다. Guarantee.ai는 돈을 맡지 않고, 보증을 팔거나 중개하지 않습니다.
 - **devnet 실행 두 번.**
@@ -133,7 +143,7 @@ flowchart LR
 - **토큰증권 실증.** 선박 탈황장치(스크러버) 금융리스채권을 토큰증권으로 내는 실증이 2026년 부산에서 진행됐습니다. 그 실증이 남긴 숙제 가운데 설비를 먼저 사는 구간의 위험과 발행 준비 시간을 줄이는 데 금고 기록을 씁니다. 자산보유자 자격은 금고가 풀지 못하는 제도 과제입니다.
 - **다음 단계(제안).** 외부 보안 감사와 운영 키 다중 서명을 마친 뒤, 부산의 기자재·수리조선 계약 한 건을 시험 토큰으로 시범 운영합니다. 정해진 상대는 아직 없습니다.
 
-## 금고 프로그램
+## 금고 프로그램 (등록특허 제10-3048854호)
 
 `programs/contract_vault/src/lib.rs` · Anchor 0.29 · 명령 7개, 프로그램 계정 3종(Vault, Payee, Segment)과 금고 토큰 계정
 
@@ -261,6 +271,8 @@ devnet이 새 배포에 sBPF v3 형식을 요구하면, Anchor CLI로 v3 빌드�
 ## For reviewers (English)
 
 **Why.** To make the most of what blockchains do well to connect traditional financial institutions, and to open more financial opportunities to people who honour their contracts.
+
+**Rights.** The vault layer in this repository implements **granted Korean Patent No. 10-3048854** (registered 11 November 2026). The token layer is patent pending and its source is not published. Viewing or running the code does not grant a licence to practise the patent.
 
 **The point.** When contract payments settle in tokens, guarantors and banks can monitor fund flows in real time instead of reviewing paperwork after the fact. Advances are disbursed only for their contracted purpose, any deviation is visible to the buyer and the lenders at once, and as information asymmetry narrows, more guarantee and credit capacity follows.
 
