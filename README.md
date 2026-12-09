@@ -20,6 +20,8 @@ Guarantee.ai
 
 SEA 층은 등록된 권리의 실시예입니다. 코드 열람이나 실행의 허락은 특허 실시의 허락을 포함하지 않습니다([`LICENSE`](LICENSE)). 공공 발주기관에는 무상 실시를 허락하는 방침이고, 시스템을 구축·운영하는 사업자와 금융기관은 협의 대상입니다.
 
+**영상** · 피칭 [youtu.be/SN7UhTwHH8k](https://youtu.be/SN7UhTwHH8k) · 데모(2분 13초) [youtu.be/m6Tzv2OiEIw](https://youtu.be/m6Tzv2OiEIw) · 웹 데모 [guarantee.ai.kr/demo](https://guarantee.ai.kr/demo/)
+
 **바로 가기** · [권리](#권리) · [3분에 확인하기](#3분에-확인하기) · [구조 한눈에](#구조-한눈에) · [자주 받는 질문](#자주-받는-질문) · [기대 효과](#기대-효과) · [devnet 실행 기록](#devnet-실행-기록) · [한계](#한계-정직하게) · [For reviewers (English)](#for-reviewers-english)
 
 ## 3분에 확인하기
