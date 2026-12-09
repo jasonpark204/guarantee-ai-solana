@@ -2,6 +2,8 @@
 
 Guarantee.ai
 
+[▶ 피칭 영상](https://youtu.be/SN7UhTwHH8k) · [▶ 데모 영상(2분 13초)](https://youtu.be/m6Tzv2OiEIw) · [웹 데모](https://guarantee.ai.kr/demo/) · [정부 교량 선금 데모](https://guarantee.ai.kr/demo/bridge/) · [홈페이지](https://guarantee.ai.kr) · [English](#for-reviewers-english)
+
 **계약 대금이 토큰으로 결제되면, 금융기관은 사후 서류가 아니라 자금 흐름을 실시간으로 봅니다.**
 
 선금은 약정 용도로만 집행되고, 용도 이탈은 발주자와 금융기관에 즉시 드러납니다. 정보 비대칭이 줄어든 만큼 보증과 여신이 늘어납니다. 블록체인의 장점을 끝까지 살려 전통 금융기관을 잇고, 성실한 사람에게 더 많은 금융 기회를 엽니다. 보증은 보증기관이 합니다.
@@ -10,6 +12,28 @@ Guarantee.ai
 
 > SEA 층은 등록특허 제10-3048854호의 실시예입니다. 개인 연구이며 재직 회사와 무관합니다.
 > 발표 덱·홈페이지·이 저장소 모두 「SEA」라고 부릅니다. 코드 이름 `contract_vault`(SEA 층), 데모 화면의 「SEA 레이어」, 12.09 이전 자료와 소스 코드 주석(`lib.rs`, `client.ts`)의 「금고」·「볼트」는 모두 같은 것입니다. 소스는 devnet에 배포한 그대로 두려고 주석을 고치지 않았습니다. 12.05 실행 기록(`RUN.md`)의 「확인된 원가」, 「완충」, 「확인 철회」, 「멈춘 몫」은 덱의 「검증 원가」, 「초과담보(OC)」, 「확인 취소」, 「이전이 제한된 몫」입니다. 이 저장소의 「위험노출액」은 덱·홈페이지 데모의 「미통제 금액」과 같은 값입니다.
+
+## 왜 필요한가
+
+지금 공급망에서는 선금이 발주자에서 1차, 2차 협력사로 한 단계 내려갈 때마다, 받는 쪽이 선금반환보증을 새로 가입해 냅니다.
+
+```mermaid
+flowchart LR
+  O["발주자"] -- "선금" --> T1["1차 협력사"]
+  T1 -- "선금" --> T2["2차 협력사"]
+  T2 -- "선금" --> T3["3차 협력사"]
+  T1 -. "선금보증" .-> O
+  T2 -. "선금보증" .-> T1
+  T3 -. "선금보증" .-> T2
+```
+
+- **계단마다 보증이 쌓입니다.** 같은 돈에 보증이 층층이 붙습니다.
+- **많이 수주할수록 새 보증이 막힙니다.** 이미 발급된 선금보증이 한도를 채워, 일감을 많이 따낸 기업일수록 새 계약의 보증을 받기 어렵습니다. RG(선수금환급보증)가 막힌 한 조선사 대표는 「선금은 전부 건조에 쓰고 하나하나 증빙할 테니 RG만 나오게 해 달라」고 했습니다.
+- **원인은 확인할 수단이 없다는 것입니다.** 그 선금이 정말 그 계약에 쓰이는지 미리 볼 수 없어, 금융기관은 회사 전체의 신용과 한도로만 판단합니다.
+- **SEA는 계약마다 집행을 확인합니다.** 선금이 약정 용도로 집행된 것이 기록으로 확인되면, 제대로 집행된 만큼 보증을 덜어낼 수 있고 한도가 다시 열립니다. 그래야 기업이 도전적인 수주에도 응할 수 있습니다. 이 저장소에서 그 숫자가 `위험노출액 = 총 예산 − Σ(지급액 × 통제계수)`이고, 체인에서 바로 읽힙니다.
+- **원화 주권.** 수출 대금을 USDC로 받더라도 국내에서는 대응하는 원화 토큰으로 받아, 국내 생산기업의 결제 대금 혈맥을 타게 해야 합니다. SEA는 만들 때 결제 토큰을 하나로 고정하므로(`WrongMint`), 원화 토큰이 열리면 그 토큰을 그대로 넣습니다.
+
+공급망 선금 구조의 일반적 모습이며, 보증 요구 방식과 한도는 계약·업종·보증기관마다 다릅니다. 개별 기업의 사례는 특정하지 않습니다. 보증을 덜어낼지는 각 보증기관이 정합니다.
 
 ## 권리
 
@@ -20,9 +44,7 @@ Guarantee.ai
 
 SEA 층은 등록된 권리의 실시예입니다. 코드 열람이나 실행의 허락은 특허 실시의 허락을 포함하지 않습니다([`LICENSE`](LICENSE)). 공공 발주기관에는 무상 실시를 허락하는 방침이고, 시스템을 구축·운영하는 사업자와 금융기관은 협의 대상입니다.
 
-**영상** · 피칭 [youtu.be/SN7UhTwHH8k](https://youtu.be/SN7UhTwHH8k) · 데모(2분 13초) [youtu.be/m6Tzv2OiEIw](https://youtu.be/m6Tzv2OiEIw) · 웹 데모 [guarantee.ai.kr/demo](https://guarantee.ai.kr/demo/)
-
-**바로 가기** · [권리](#권리) · [3분에 확인하기](#3분에-확인하기) · [구조 한눈에](#구조-한눈에) · [자주 받는 질문](#자주-받는-질문) · [기대 효과](#기대-효과) · [devnet 실행 기록](#devnet-실행-기록) · [한계](#한계-정직하게) · [For reviewers (English)](#for-reviewers-english)
+**바로 가기** · [왜 필요한가](#왜-필요한가) · [권리](#권리) · [데모 세 가지](#데모-세-가지) · [정부 선금 제도와 맞는 자리](#정부-선금-제도와-맞는-자리) · [3분에 확인하기](#3분에-확인하기) · [구조 한눈에](#구조-한눈에) · [자주 받는 질문](#자주-받는-질문) · [기대 효과](#기대-효과) · [devnet 실행 기록](#devnet-실행-기록) · [한계](#한계-정직하게) · [For reviewers (English)](#for-reviewers-english)
 
 ## 3분에 확인하기
 
@@ -39,6 +61,42 @@ SEA 층은 등록된 권리의 실시예입니다. 코드 열람이나 실행의
 | 제한된 몫은 이전되지 않고, 미룬 분배금은 해소 뒤 지급된다 | [42번](https://explorer.solana.com/tx/3Y8upNDCLEu8u9Adhd2QkGr4uz7dRDrfm47ejtcr6HKvK8WhZp6LZchpZK4Q7KTXHwQz1v1BJDafyY7NByhgqAg2?cluster=devnet) · [49번](https://explorer.solana.com/tx/MhcvXDWvUyryyj8xBtQg2RAtmQi56n1UtNDpNmscDGc5KAdfzzdEmfZBxB2cAFXnynqpmuASfKsjSTcpuE85RNv?cluster=devnet) | 오류 6021, 이연분 500만원 지급 |
 
 웹에서 보려면 `demo/index.html`을 열어 「Solana devnet · 실제 기록 보기」를 누르거나(11.19 SEA), https://guarantee.ai.kr/demo/ 를 엽니다.
+
+## 데모 세 가지
+
+| | 시나리오 | 실행 | 여는 곳 |
+|---|---|---|---|
+| 1 | 조선·해양기자재 협력사 선금 200억원, 14단계 | **Solana devnet 실행**(2026-11-19, 거래 25건) | [`demo/index.html`](demo/index.html) · [guarantee.ai.kr/demo](https://guarantee.ai.kr/demo/) |
+| 2 | 선박 스크러버 개조 20억원, 공사 대금 통제 → 검증 원가 안 발행 → 리스료 분배, 15단계 | **Solana devnet 실행**(2026-12-05, 거래 49건, 검산 38/38) | [데모 영상](https://youtu.be/m6Tzv2OiEIw) · [`RUN.md`](runs/scrubber_2026-12-05/RUN.md) |
+| 3 | 정부 교량 건설공사 선금, 사용계획서대로 집행하고 집행된 만큼 선금보증 노출을 덜어냄, 12단계 | 설계 시뮬레이션(브라우저 계산, devnet 미실행) | [`demo/bridge/index.html`](demo/bridge/index.html) · [guarantee.ai.kr/demo/bridge](https://guarantee.ai.kr/demo/bridge/) |
+
+**1. 조선기자재 선금(SEA 층, devnet).** 보류 중에는 조건이 맞는 요청도 나가지 않고, 지급·거절이 사유와 통제계수와 함께 남습니다.
+
+![조선기자재 선금 데모: SEA 상태, 미통제 금액, 지급구간 기록](docs/img/demo-advance-vault.jpg)
+
+**2. 스크러버 개조(SEA 층 + 토큰 층, devnet).** 8단계: 검증 원가를 넘는 발행을 체인이 거절합니다(거래 33번, 오류 6015).
+
+![스크러버 15단계 실행 화면 8단계: 발행 단위 B 발행, 넘는 발행은 거절](docs/img/run-scrubber-step8.jpg)
+
+**3. 정부 교량 선금(설계 시뮬레이션).** 11단계: 지금 방식은 선금 50억원 전액이 정산 때까지 보증 노출로 남고, SEA 기록 기준으로는 확인된 집행 25억원을 덜어냅니다. 모든 기관과 금액은 가상입니다.
+
+![정부 교량 건설공사 선금 데모 11단계: 보증기관 화면](docs/img/demo-bridge.jpg)
+
+## 정부 선금 제도와 맞는 자리
+
+계좌 기반의 정부 선금 제도를 온체인으로 옮기면 그대로 SEA와 맞습니다. 정부가 예금토큰 등으로 재정 지출을 시작한다면 SEA가 그 집행 수단이 될 수 있습니다. 이 특허는 「선금 제도 합리화 방안」(2026.2.25)보다 먼저 출원했습니다(우선일 2025.11.23).
+
+| 정부 선금 제도(계약예규) | SEA |
+|---|---|
+| 사용계획서(제34조③) | 용도·한도·기간을 SEA 조건으로 고정 |
+| 전용계좌(제34조③) | 계약마다 SEA 하나, 예치는 SEA로만 |
+| 단계적 지급(제34조②⑦) | 요청마다 조건 확인, 한도 초과는 거절 |
+| 사용내역 확인(제36조②) | 지급·거절이 사유와 함께 원장에 기록 |
+| 하수급 배분(제36조④, 제38조①4) | KYC를 마친 협력사 지갑으로 직접 지급 |
+| 반환청구·해지(제38조①2·6) | 이상 징후 시 보류·잠금으로 잔액 보전 |
+| 제도에 없는 칸: 보증 심사 | 집행 기록으로 보증금액·요율·담보를 정함 |
+
+SEA 기록을 확인 자료로 인정하는 규정은 아직 없습니다. 근거: 「선금 제도 합리화 방안」(2026.2.25), 「정부 입찰·계약 집행기준」(2026.8.25 개정).
 
 ## 구조 한눈에
 
@@ -307,6 +365,12 @@ devnet이 새 배포에 sBPF v3 형식을 요구하면, Anchor CLI로 v3 빌드�
 ## For reviewers (English)
 
 **Why.** To make the most of what blockchains do well to connect traditional financial institutions, and to open more financial opportunities to people who honour their contracts.
+
+**Watch.** [Pitch video](https://youtu.be/SN7UhTwHH8k) (Korean) · [Demo video, 2 min](https://youtu.be/m6Tzv2OiEIw) · [Live demo](https://guarantee.ai.kr/demo/) · [Public bridge advance demo](https://guarantee.ai.kr/demo/bridge/) (design simulation)
+
+**Why it is needed.** In today's supply chains, each time an advance moves one tier down (buyer → tier-1 → tier-2), the recipient has to buy a new advance-payment refund guarantee. Guarantees pile up on the same money, and the more orders a company wins, the more its outstanding guarantees fill its limit until it cannot get a new one. The root cause is that no one can confirm in advance that an advance is really spent on its contract, so lenders judge the whole company instead of the contract. SEA confirms disbursement contract by contract: once the record shows an advance was spent as agreed, a guarantor can release exposure by the amount properly disbursed and the limit opens up again (each guarantor decides). And even when export proceeds arrive in USDC, they should be received as matching won tokens and flow through Korean manufacturers' payment chain; a SEA fixes one settlement mint at creation and rejects any other.
+
+**Fit with public procurement.** Korea's 2026 advance-payment reform (use plans, dedicated accounts, staged release, usage checks, direct subcontractor shares, clawback) maps onto SEA item by item; the patent was filed before the reform. Put that account-based system on chain and it is the SEA. No rule yet recognises the SEA record as evidence.
 
 **Rights.** The SEA layer in this repository implements **granted Korean Patent No. 10-3048854** (registered 11 November 2026). The token layer is patent pending and its source is not published. Viewing or running the code does not grant a licence to practise the patent.
 

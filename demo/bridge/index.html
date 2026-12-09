@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEA(Secure Execution Assurance) · 정부 교량 건설공사 선금 · 12단계 설계 시뮬레이션 | Guarantee.ai</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1B2D">
+<style>
+:root{--ink:#0F1B2D;--sub:#5B6B7E;--line:#E6EAF0;--line2:#D5DCE6;--bg:#F6F8FB;--blue:#2457C5;--blue-soft:#EAF0FF;--stop:#E5484D;--stop-soft:#FDECEC;--hold:#F5A524;--hold-soft:#FFF6E5;--ok:#1F9D63;--ok-soft:#E8F7EF;--sol1:#9945FF;--sol2:#14F195}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;word-break:keep-all;font-size:15.5px}
+button{font:inherit;cursor:pointer}
+.seabar{background:#0A1428;color:#C9D6E8;font-size:13.5px;font-weight:700;padding:5px 22px}
+.seabar b{color:#fff}
+.top{display:flex;align-items:center;gap:12px;padding:9px 22px;background:var(--ink);color:#fff}
+.brand{font-weight:800}
+.brand i{font-style:normal;background:linear-gradient(90deg,var(--sol1),var(--sol2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .sep{color:#AFC0D6;font-size:14px}
+.top .mode{margin-left:auto;font-size:13px;font-weight:700;color:#FFE2A8;border:1px solid #7A5A1A;border-radius:8px;padding:4px 10px}
+.wrap{max-width:1780px;margin:0 auto;padding:10px 22px 10px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:end}
+h1{margin:0;font-size:25px;line-height:1.3;letter-spacing:-.02em}
+.head p{margin:3px 0 0;color:#33445A}
+.head .en{font-size:13px;color:var(--sub);font-style:italic}
+.rule{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:640px}
+.rule span{font-size:12.5px;font-weight:700;border:1px solid var(--line2);background:#fff;color:var(--sub);border-radius:99px;padding:3px 10px}
+.rule span.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--sol2)}
+.kpi{margin:8px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi div{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:6px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.kpi span{font-size:13.5px;color:var(--sub);font-weight:700}
+.kpi span i{display:block;font-weight:500;font-style:normal;color:#8B98A9;font-size:12px}
+.kpi b{font-size:24px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi .risk b{color:#B42318}.kpi .paid b{color:#13784A}
+.kpi .st.hold{background:var(--hold-soft);border-color:#F2D29A}.kpi .st.hold b{color:#8A5A06}
+.grid{display:grid;grid-template-columns:470px minmax(0,1fr);gap:12px;align-items:start}
+.card{background:#fff;border:1px solid var(--line2);border-radius:14px;padding:12px 14px}
+.card h2{margin:0 0 8px;font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 small{font-weight:500;color:var(--sub);font-size:12.5px}
+.side{display:grid;gap:10px}
+.ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.primary{border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:800}
+.primary:disabled{background:#9DB0D6;cursor:default}
+.ghost{border:1px solid var(--line2);background:#fff;color:var(--ink);border-radius:9px;padding:8px 11px;font-weight:700;font-size:14px}
+.count{font-size:13px;color:var(--sub);text-align:center;margin-top:5px}
+kbd{font-family:inherit;font-size:11.5px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff}
+ol.steps{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px}
+.steps li{border-bottom:1px solid var(--line);display:grid;grid-template-columns:30px 1fr;gap:4px;padding:2px 10px;font-size:13px;color:var(--sub)}
+.steps li:last-child{border-bottom:0}
+.steps b{font-variant-numeric:tabular-nums;color:#8B98A9}
+.steps li.done{color:var(--ink)}
+.steps li.now{background:var(--blue-soft);color:#1D3F8F;font-weight:800}
+.now h3{margin:0;font-size:17px;line-height:1.4}
+.now .en{margin:2px 0 8px;font-size:13px;color:var(--sub);font-style:italic}
+ul.log{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.log li{font-size:14.5px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);line-height:1.45}
+.log li.ok{background:var(--ok-soft);border-color:#B6E2CB;color:#13623D}
+.log li.no{background:var(--stop-soft);border-color:#F4B4B0;color:#8E1F17}
+.log li.warn{background:var(--hold-soft);border-color:#F2D29A;color:#7A4E05}
+.log li.info{background:#F8FAFC;color:#33445A}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.main .wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13.5px;vertical-align:top}
+thead th{font-size:12.5px;color:var(--sub);background:#F8FAFC;white-space:nowrap}
+.r{text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{height:8px;border-radius:99px;background:#EEF1F5;overflow:hidden;min-width:90px;margin-top:5px}
+.meter i{display:block;height:100%;background:var(--blue);transition:width .35s ease}
+em{font-style:normal;font-size:12px;font-weight:800;padding:2px 7px;border-radius:5px;white-space:nowrap}
+em.ok{background:var(--ok-soft);color:#13784A}em.no{background:var(--stop-soft);color:#B42318}em.warn{background:var(--hold-soft);color:#8A5A06}em.pay{background:var(--blue-soft);color:#1D3F8F}
+.badge{font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:99px;background:#EEF1F5;color:var(--sub)}
+.badge.active{background:var(--ok-soft);color:#13784A}.badge.hold{background:var(--hold-soft);color:#8A5A06}
+.cmp{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:150px 1fr 92px;gap:10px;align-items:center;font-size:13.5px}
+.bar .t{height:26px;border-radius:7px;background:#EEF1F5;overflow:hidden}
+.bar .t i{display:block;height:100%;transition:width .4s ease}
+.bar.old .t i{background:#C9D2DD}.bar.sea .t i{background:var(--stop)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;font-size:16px}
+.note{margin:6px 0 0;font-size:12.5px;color:var(--sub)}
+.led{max-height:400px;overflow:auto}
+tr.new td{animation:chg 1.3s ease-out}
+@keyframes chg{0%{background:#FFF1A8}100%{background:transparent}}
+.foot{margin:8px 0 0;font-size:12px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){tr.new td{animation:none}.meter i,.bar .t i{transition:none}}
+@media (max-width:1100px){.grid,.main{grid-template-columns:1fr}.kpi{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="seabar"><b>SEA</b> (Secure Execution Assurance) · Guarantee.ai의 온체인 볼트</div>
+<div class="top"><span class="brand">Guarantee<i>.ai</i></span><span class="sep">정부 교량 건설공사 선금 · 12단계</span><a href="../index.html" style="color:#C9D6E8;font-size:13px;font-weight:700;margin-left:auto">조선기자재 선금 데모(Solana devnet 실행) →</a><span class="mode" style="margin-left:0">설계 시뮬레이션 · 브라우저 계산(devnet 미실행)</span></div>
+<div class="wrap">
+<div class="head">
+<div><h1>정부 선금을 사용계획서대로만 집행하는 SEA</h1>
+<p>발주기관이 교량 건설공사 선금을 SEA에 넣으면, 사용계획서의 용도·한도·지급대상·증빙을 통과한 지급만 협력사로 바로 나갑니다.</p>
+<p class="en">A public bridge contract: the advance is released only as the spending plan says, straight to subcontractors.</p></div>
+<div class="rule" id="rule"></div>
+</div>
+<div class="kpi">
+<div><span>예치된 선금<i>발주기관 → SEA</i></span><b id="kDep">0</b></div>
+<div class="paid"><span>지급<i>조건을 통과한 집행</i></span><b id="kPaid">0</b></div>
+<div class="risk"><span>선금보증 노출<i>예치 − 통제된 집행</i></span><b id="kExp">0</b></div>
+<div class="st" id="kStBox"><span>SEA 상태<i>잔액 <u id="kBal" style="text-decoration:none">0</u></i></span><b id="kSt">개설 전</b></div>
+</div>
+<div class="grid">
+<div class="side">
+<div class="card"><div class="ctrl"><button class="ghost" id="prev">← 이전</button><button class="primary" id="next">다음 단계 →</button><button class="ghost" id="reset">처음</button></div><p class="count"><span id="cnt">0</span> / 12 · <kbd>→</kbd> 다음 <kbd>←</kbd> 이전 <kbd>Home</kbd> 처음</p></div>
+<div class="card now"><h3 id="nTitle">시작 전</h3><p class="en" id="nEn">Press → to start. 12 steps, about 3 minutes.</p><ul class="log" id="nLog"><li class="info">가상 시나리오: 지방자치단체 A가 발주한 교량 건설공사, 계약금액 100억원. 선금은 1차 30억원, 이행 확인 뒤 2차 20억원입니다.</li></ul></div>
+<div class="card"><ol class="steps" id="steps"></ol></div>
+</div>
+<div class="main">
+<div class="card"><h2>사용계획 <small>용도별 한도와 집행</small></h2><table><thead><tr><th>용도</th><th class="r">한도</th><th class="r">집행</th><th style="width:34%">진행</th></tr></thead><tbody id="tPlan"></tbody></table></div>
+<div class="card"><h2>지급대상 <small>협력사 지갑으로 직접 지급</small></h2><table><thead><tr><th>지급대상</th><th>고객확인</th><th class="r">받은 금액</th><th>이행 확인</th></tr></thead><tbody id="tPayee"></tbody></table></div>
+<div class="card"><h2>원장 기록 <small>지급과 거절이 사유와 함께 남습니다</small><span class="badge" id="bSt" style="margin-left:auto">개설 전</span></h2><div class="led"><table><thead><tr><th>#</th><th>요청</th><th class="r">금액</th><th>결과</th></tr></thead><tbody id="tLed"></tbody></table></div></div>
+<div class="card"><h2>보증기관 화면 <small>선금보증 노출</small></h2><div class="cmp">
+<div class="bar old"><span>지금 방식<br><small style="color:var(--sub)">정산 때까지 전액</small></span><div class="t"><i id="bOld" style="width:0"></i></div><b id="vOld">0</b></div>
+<div class="bar sea"><span>SEA 기록 기준<br><small style="color:var(--sub)">집행된 만큼 덜어냄</small></span><div class="t"><i id="bSea" style="width:0"></i></div><b id="vSea">0</b></div>
+</div><p class="note" id="gNote">선금이 약정 용도로 집행된 것이 확인되면, 그만큼 보증 노출을 덜어낼 수 있습니다. 이상 신호가 뜨면 확인 전 지급분이 다시 노출로 돌아옵니다.</p><p class="note" id="gSum"></p></div>
+</div>
+</div>
+<p class="foot">모든 기관·회사·금액은 가상입니다. 결제 수단은 시험 토큰(예금토큰 가정)입니다. SEA 기록을 선금 사용내역 확인 자료나 보증 감액 근거로 인정하는 규정은 아직 없으며, 보증은 보증기관이 합니다. 개인 연구이며 재직 회사와 무관합니다.</p>
+</div>
+<script>
+const M=100; // 1억원 = 100 (백만원 단위)
+const won=v=>{const e=v/M;return (Number.isInteger(e)?e:e.toFixed(1))+'억원'};
+const REASONS={0:'지급',1:'SEA가 활성 상태가 아님',2:'집행기간 밖',3:'고객확인(KYC) 전 지급대상',4:'사용계획에 없는 용도',5:'용도 한도 초과',6:'증빙 없음',7:'SEA 잔액 부족'};
+const RULES=['사용계획서','전용계좌 → SEA','단계적 지급','하수급 직접 지급','사용내역 확인','보류·잠금'];
+function init(){return{state:'none',dep:0,cats:{steel:{name:'강재 제작',limit:0,spent:0},erect:{name:'가설·장비',limit:0,spent:0},conc:{name:'레미콘·철근',limit:0,spent:0},labor:{name:'노무비',limit:0,spent:0}},
+payees:{C:{name:'강재 제작사 C',kyc:true,got:0},D:{name:'가설 전문업체 D',kyc:true,got:0},E:{name:'레미콘사 E',kyc:false,got:0},F:{name:'근로자 임금(직접 지급)',kyc:true,got:0}},
+led:[],signal:null,tranche:0,log:[],rules:[]}}
+const paid=s=>s.led.filter(x=>x.ok).reduce((a,x)=>a+x.amount,0);
+const confirmed=s=>s.led.filter(x=>x.ok&&x.conf).reduce((a,x)=>a+x.amount,0);
+function coef(s,x){if(!x.ok)return 0;if(x.conf)return 1;if(s.signal&&x.payee===s.signal)return s.state==='hold'?0:.5;return 1}
+const exposure=s=>s.dep-s.led.reduce((a,x)=>a+x.amount*coef(s,x),0);
+function request(s,payee,cat,amount,evidence,label){
+  let code=0;const c=s.cats[cat],p=s.payees[payee];
+  if(s.state!=='active')code=1;else if(!c||c.limit===0)code=4;else if(!p||!p.kyc)code=3;else if(c.spent+amount>c.limit)code=5;else if(!evidence)code=6;else if(amount>s.dep-paid(s))code=7;
+  const ok=code===0;if(ok){c.spent+=amount;p.got+=amount}
+  s.led.push({n:s.led.length+1,payee,cat,amount,ok,code,conf:false,label});
+  s.log.push({k:ok?'ok':'no',t:`${label} ${won(amount)} 요청 → ${ok?'지급: '+p.name+' 지갑으로 바로 나갑니다':'거절(사유 코드 '+code+': '+REASONS[code]+'). 돈은 나가지 않습니다'}`});return ok}
+function addPlan(s,l){for(const k in l)s.cats[k].limit+=l[k]*M}
+const NEED=.8; // 2차 선금 조건: 1차 선금의 80% 이상이 이행 확인될 것(가상 조건)
+function tranche2(s){const need=30*M*NEED,c=confirmed(s);
+  if(c<need){s.log.push({k:'no',t:`2차 선금 20억원 요청 → 거절: 이행이 확인된 집행 ${won(c)}, 필요 ${won(need)}`});return false}
+  s.dep+=20*M;s.tranche=2;addPlan(s,{steel:8,erect:6,conc:4,labor:2});s.log.push({k:'ok',t:`이행이 확인된 집행 ${won(c)} ≥ 필요 ${won(need)} → 2차 선금 20억원 예치, 사용계획 2차분 한도 추가`});return true}
+const STEPS=[
+{t:'발주기관 A가 SEA를 열고 1차 선금 30억원 예치',en:'The public buyer opens a SEA and deposits the first advance, KRW 3.0bn.',r:[0,1],run(s){s.state='active';s.dep=30*M;s.tranche=1;addPlan(s,{steel:12,erect:8,conc:6,labor:4});
+ s.log.push({k:'ok',t:'사용계획서가 SEA 조건이 됩니다: 강재 12 · 가설·장비 8 · 레미콘·철근 6 · 노무비 4억원'});s.log.push({k:'info',t:'선금은 수급인 계좌가 아니라 이 계약의 SEA에만 들어갑니다. 선금보증 노출은 30억원에서 시작합니다.'})}},
+{t:'강재 대금 8억원: 증빙을 갖춘 요청은 바로 지급',en:'A documented request passes every condition and is paid to the supplier at once.',r:[3],run(s){request(s,'C','steel',8*M,true,'강재 제작 대금');s.log.push({k:'info',t:'수급인 B를 거치지 않고 협력사 지갑으로 직접 나갑니다. 노출은 22억원으로 줄어듭니다.'})}},
+{t:'증빙 없는 가설·장비 5억원 요청 거절',en:'A request without evidence is rejected; only the reason is recorded.',r:[4],run(s){request(s,'D','erect',5*M,false,'가설·장비 대금(증빙 없음)')}},
+{t:'사용계획에 없는 본사 운영비 3억원 요청 거절',en:'Spending outside the plan (head-office overhead) is rejected.',r:[0],run(s){s.led.push({n:s.led.length+1,payee:'B',cat:'etc',amount:3*M,ok:false,code:4,conf:false,label:'수급인 B 본사 운영비'});s.log.push({k:'no',t:'수급인 B 본사 운영비 3억원 요청 → 거절(사유 코드 4: '+REASONS[4]+'). 돈은 나가지 않습니다'});s.log.push({k:'info',t:'선금만 받고 다른 데 쓰는 길이 처음부터 막힙니다.'})}},
+{t:'고객확인 전 레미콘사 E 2억원 거절 → 확인 뒤 지급',en:'An unverified payee is rejected, then paid once KYC is complete.',r:[3],run(s){request(s,'E','conc',2*M,true,'레미콘 대금');s.payees.E.kyc=true;s.log.push({k:'info',t:'레미콘사 E가 고객확인(KYC)을 마쳤습니다.'});request(s,'E','conc',2*M,true,'레미콘 대금(재요청)')}},
+{t:'강재 6억원은 한도 초과로 거절 → 남은 4억원만 지급',en:'A request over the category limit is rejected; the remaining KRW 0.4bn is paid.',r:[2],run(s){request(s,'C','steel',6*M,true,'강재 제작 대금');request(s,'C','steel',4*M,true,'강재 제작 대금(한도 안)')}},
+{t:'가설·장비 7억원 지급, 수급인의 2차 선금 요청은 거절',en:'Erection work is paid; the second advance is refused until performance is confirmed.',r:[2,3],run(s){request(s,'D','erect',7*M,true,'가설·장비 대금');tranche2(s)}},
+{t:'이상 신호 → 발주기관·보증기관에 통지 → 보류',en:'An anomaly is flagged, the buyer and guarantor are notified, and the SEA is put on hold.',r:[5],run(s){s.signal='D';s.log.push({k:'warn',t:'감리 보고: 가설 전문업체 D가 대금을 받고도 자재를 반입하지 않음 → 이상 신호 표시, 발주기관·보증기관 화면에 즉시 통지'});s.state='hold';s.log.push({k:'warn',t:'보류: 잔액 '+won(s.dep-paid(s))+'이 동결되고, 확인 전인 D 지급분 7억원이 노출로 돌아옵니다'});request(s,'F','labor',2*M,true,'노무비')}},
+{t:'원인 해소 → 활성 복귀, 노무비 4억원 지급',en:'The cause is cleared, the SEA resumes, and wages are paid directly.',r:[3,5],run(s){s.signal=null;s.state='active';s.log.push({k:'ok',t:'감리가 자재 반입을 확인 → 이상 신호 해제, SEA 활성 복귀'});request(s,'F','labor',4*M,true,'노무비')}},
+{t:'감리가 이행 확인 → 2차 선금 20억원 예치',en:'The supervisor confirms performance, and the second advance of KRW 2.0bn is released.',r:[2],run(s){s.led.forEach(x=>{if(x.ok)x.conf=true});s.log.push({k:'ok',t:'감리가 지급 6건(하부 구조 공정)의 이행을 서명으로 확인: 확인된 집행 '+won(confirmed(s))});tranche2(s)}},
+{t:'보증기관 화면: 집행된 만큼 보증 노출을 덜어냄',en:'The guarantor reads the record: exposure falls by what was properly disbursed.',r:[4],run(s){s.log.push({k:'info',t:'지금 방식: 지급한 선금 '+won(s.dep)+' 전액이 정산 때까지 보증 노출로 남습니다.'});s.log.push({k:'ok',t:'SEA 기록 기준: 확인된 집행 '+won(confirmed(s))+'을 덜어내 노출 '+won(exposure(s))+'. 덜어낸 한도는 이 기업의 다음 수주 보증에 쓸 수 있습니다.'})}},
+{t:'사용내역 확인: 서류 대신 원장 조회',en:'Usage is verified by querying the ledger instead of collecting paperwork.',r:[4],run(s){const ok=s.led.filter(x=>x.ok),no=s.led.filter(x=>!x.ok);const by={};no.forEach(x=>by[x.code]=(by[x.code]||0)+1);
+ s.log.push({k:'ok',t:`지급 ${ok.length}건 ${won(paid(s))} · 거절 ${no.length}건(`+Object.keys(by).map(c=>REASONS[c]+' '+by[c]+'건').join(', ')+')'});s.log.push({k:'info',t:'발주기관은 사용내역과 하수급 배분을 이 기록으로 확인합니다. 2차 선금 20억원도 같은 조건으로 집행됩니다.'})}}];
+let cur=0;const $=id=>document.getElementById(id);
+function compute(n){const s=init();let last=s;for(let i=0;i<n;i++){s.log=[];s.rules=STEPS[i].r;s.mark=s.led.length;STEPS[i].run(s)}return s}
+function render(){const s=compute(cur),st=cur?STEPS[cur-1]:null;
+ $('cnt').textContent=cur;$('next').disabled=cur>=STEPS.length;$('prev').disabled=cur===0;
+ $('nTitle').textContent=st?`${cur}. ${st.t}`:'시작 전';$('nEn').textContent=st?st.en:'Press → to start. 12 steps, about 3 minutes.';
+ $('nLog').innerHTML=st?s.log.map(l=>`<li class="${l.k}">${l.t}</li>`).join(''):'<li class="info">가상 시나리오: 지방자치단체 A가 발주한 교량 건설공사, 계약금액 100억원. 선금은 1차 30억원, 이행 확인 뒤 2차 20억원입니다.</li>';
+ $('steps').innerHTML=STEPS.map((x,i)=>`<li class="${i+1<cur?'done':i+1===cur?'now':''}"><b>${i+1}</b><span>${x.t}</span></li>`).join('');
+ $('rule').innerHTML=RULES.map((r,i)=>`<span class="${st&&st.r.includes(i)?'on':''}">${r}</span>`).join('');
+ const p=paid(s),e=exposure(s);$('kDep').textContent=won(s.dep);$('kPaid').textContent=won(p);$('kExp').textContent=won(e);$('kBal').textContent=won(s.dep-p);
+ const lab={none:'개설 전',active:'활성',hold:'보류'}[s.state];$('kSt').textContent=lab;$('kStBox').className='st '+(s.state==='hold'?'hold':'');$('bSt').textContent=lab;$('bSt').className='badge '+s.state;
+ $('tPlan').innerHTML=Object.values(s.cats).map(c=>`<tr><th>${c.name}</th><td class="r">${won(c.limit)}</td><td class="r">${won(c.spent)}</td><td><div class="meter"><i style="width:${c.limit?Math.round(c.spent/c.limit*100):0}%"></i></div></td></tr>`).join('');
+ $('tPayee').innerHTML=Object.entries(s.payees).map(([k,v])=>{const mine=s.led.filter(x=>x.ok&&x.payee===k),c=mine.length&&mine.every(x=>x.conf);
+  return `<tr><th>${v.name}</th><td>${v.kyc?'<em class="ok">완료</em>':'<em class="no">확인 전</em>'}</td><td class="r">${won(v.got)}</td><td>${s.signal===k?'<em class="warn">이상 신호</em>':c?'<em class="ok">감리 확인</em>':mine.length?'<em class="pay">확인 대기</em>':'<span style="color:#9AA6B4">-</span>'}</td></tr>`}).join('');
+ $('tLed').innerHTML=s.led.length?s.led.map(x=>`<tr class="${x.n>s.mark?'new':''}"><td>${x.n}</td><td>${x.label}</td><td class="r">${won(x.amount)}</td><td>${x.ok?'<em class="ok">지급</em>':'<em class="no">거절 · '+x.code+'</em> <small style="color:#8E1F17">'+REASONS[x.code]+'</small>'}</td></tr>`).join(''):'<tr><td colspan="4" style="color:#9AA6B4">아직 기록이 없습니다.</td></tr>';
+ const led=document.querySelector('.led');led.scrollTop=led.scrollHeight;
+ const mx=50*M;$('bOld').style.width=(s.dep/mx*100)+'%';$('vOld').textContent=won(s.dep);$('bSea').style.width=(e/mx*100)+'%';$('vSea').textContent=won(e);
+ $('gSum').textContent=s.dep?`덜어낸 노출 ${won(s.dep-e)} · 이행이 확인된 집행 ${won(confirmed(s))}`:'';}
+const go=n=>{cur=Math.max(0,Math.min(STEPS.length,n));render()};
+$('next').onclick=()=>go(cur+1);$('prev').onclick=()=>go(cur-1);$('reset').onclick=()=>go(0);
+addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key===' '){ev.preventDefault();go(cur+1)}else if(ev.key==='ArrowLeft'){ev.preventDefault();go(cur-1)}else if(ev.key==='Home'){ev.preventDefault();go(0)}});
+if(typeof window!=='undefined')window.__sim={compute,paid,confirmed,exposure,M};
+render();
+</script>
+</body>
+</html>

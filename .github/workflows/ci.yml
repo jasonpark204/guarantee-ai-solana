@@ -1,0 +1,55 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sea-layer:
+    name: SEA layer (Rust unit tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust 1.97.0
+        run: rustup toolchain install 1.97.0 --profile minimal
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            programs/contract_vault/target
+          key: cargo-1.97.0-${{ hashFiles('programs/contract_vault/Cargo.lock') }}
+      - name: cargo test
+        working-directory: programs/contract_vault
+        run: cargo +1.97.0 test --locked
+
+  web-encoding:
+    name: Web demo encodes instructions byte-for-byte like Rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: app
+        run: npm ci
+      - name: Cross-check (7 instructions + account layouts)
+        working-directory: app
+        run: |
+          node test/xcheck.mjs | tee xcheck.out
+          if grep -q '^FAIL' xcheck.out; then echo "encoding mismatch"; exit 1; fi
+          test "$(grep -c '^OK' xcheck.out)" -ge 7
+      - name: Read devnet account dump (2026-11-19 run)
+        working-directory: app
+        run: node test/readcheck.mjs ../runs/dump_2026-11-19.json > /dev/null
+      - name: Demo page builds
+        working-directory: app
+        run: node build.mjs
