@@ -4,7 +4,7 @@
 
 선금은 약정 용도로만 집행되고, 용도 이탈은 발주자와 금융기관에 즉시 드러납니다. 정보 비대칭이 줄어든 만큼 보증과 여신이 늘어납니다. 블록체인의 장점을 끝까지 살려 전통 금융기관을 잇고, 성실한 사람에게 더 많은 금융 기회를 엽니다. 보증은 보증기관이 합니다.
 
-**SEA(Secure Execution Assurance)** · 프로그래머블 컨트랙트로 대금을 약정 용도대로만 집행하고, 그 기록을 금융기관의 보증·여신 심사에 잇는 서비스를 저희는 SEA라 부릅니다. 이 저장소의 금고가 그 구현입니다. Assurance는 「보증」이 아니라 집행이 약정대로 됐다는 「확증」의 뜻입니다.
+**SEA(Secure Execution Assurance)** · 프로그래머블 컨트랙트로 대금을 약정 용도대로만 집행하고, 그 기록을 금융기관의 보증·여신 심사에 잇는 서비스를 저희는 SEA라 부릅니다. 이 저장소의 금고가 그 구현입니다. Assurance는 「보증」이 아니라 「보장」의 뜻입니다. 집행이 약정 용도대로 이뤄지도록 보장하고, 보증은 보증기관이 합니다.
 
 > 금고 층은 등록특허 제10-3048854호의 실시예입니다. 개인 연구이며 재직 회사와 무관합니다.
 > 발표 덱의 「볼트」, 「볼트 레이어」, 「토큰 레이어」는 이 저장소의 「금고」, 「금고 층」(`contract_vault`), 「토큰 층」과 같은 것입니다. 12.05 실행 기록(`RUN.md`)의 「확인된 원가」, 「완충」, 「확인 철회」, 「멈춘 몫」은 덱의 「검증 원가」, 「초과담보(OC)」, 「확인 취소」, 「이전이 제한된 몫」입니다. 이 저장소의 「위험노출액」은 덱·홈페이지 데모의 「미통제 금액」과 같은 값입니다.
@@ -306,7 +306,7 @@ devnet이 새 배포에 sBPF v3 형식을 요구하면, Anchor CLI로 v3 빌드�
 
 **Rights.** The vault layer in this repository implements **granted Korean Patent No. 10-3048854** (registered 11 November 2026). The token layer is patent pending and its source is not published. Viewing or running the code does not grant a licence to practise the patent.
 
-**SEA.** We call this category SEA, Secure Execution Assurance: controlling disbursement with a programmable contract and connecting its record to guarantee and credit underwriting. An escrow holds money; SEA governs how it is spent and hands the record to lenders and guarantors. The vault in this repository implements it. "Assurance" here means verified execution, not a guarantee: guarantors provide the cover.
+**SEA.** We call this category SEA, Secure Execution Assurance: controlling disbursement with a programmable contract and connecting its record to guarantee and credit underwriting. An escrow holds money; SEA governs how it is spent and hands the record to lenders and guarantors. The vault in this repository implements it. "Assurance" means assurance that funds are executed as contracted, not a guarantee: guarantors provide the cover.
 
 **The point.** When contract payments settle in tokens, guarantors and banks can monitor fund flows in real time instead of reviewing paperwork after the fact. Advances are disbursed only for their contracted purpose, any deviation is visible to the buyer and the lenders at once, and as information asymmetry narrows, more guarantee and credit capacity follows.
 
