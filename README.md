@@ -2,7 +2,7 @@
 
 Guarantee.ai
 
-[![tests](https://github.com/jasonpark204/guarantee-ai-solana/actions/workflows/ci.yml/badge.svg)](https://github.com/jasonpark204/guarantee-ai-solana/actions/workflows/ci.yml)
+[![tests](https://github.com/jasonpark204/guarantee-ai-solana/actions/workflows/ci.yml/badge.svg)](https://github.com/jasonpark204/guarantee-ai-solana/actions/workflows/ci.yml) [![devnet](https://github.com/jasonpark204/guarantee-ai-solana/actions/workflows/devnet.yml/badge.svg)](https://github.com/jasonpark204/guarantee-ai-solana/actions/workflows/devnet.yml)
 
 [▶ 피칭 영상](https://youtu.be/SN7UhTwHH8k) · [▶ 데모 영상(2분 13초)](https://youtu.be/m6Tzv2OiEIw) · [웹 데모](https://guarantee.ai.kr/demo/) · [정부 교량 선금 데모](https://guarantee.ai.kr/demo/bridge/) · [홈페이지](https://guarantee.ai.kr) · [English](#for-reviewers-english)
 
@@ -50,7 +50,22 @@ SEA 층은 등록된 권리의 실시예입니다. 코드 열람이나 실행의
 
 ## 3분에 확인하기
 
-설치 없이 Solana Explorer에서 바로 볼 수 있는 12.05 실행(스크러버 개조 20억원)의 거래입니다. 번호는 [`RUN.md`](runs/scrubber_2026-12-05/RUN.md)의 거래 번호입니다.
+**한 줄로 확인(지갑·설치 없음, Node 18 이상).** Solana devnet을 직접 읽어 이 저장소의 기록과 대조합니다.
+
+```bash
+node app/test/live.mjs
+```
+
+```text
+OK   SEA 층 프로그램 3Xt2VczMskvymWUzv8qMGfoQ1mERn6PFNN1FAutFA4Ug 실행 가능
+OK   토큰 층 프로그램 2TPWvTAZb56eRjvTUJfkakqa7NMABpUMsactGQmpYpKW 실행 가능
+OK   12.05 실행 거래 49/49건이 기록과 일치(체인 거절 2건 포함)
+OK   11.19 SEA 계정 22/22개가 저장소 원본과 바이트 단위로 일치
+```
+
+같은 확인을 저장소에 올릴 때마다 GitHub Actions가 다시 돌립니다(위의 `devnet` 배지). 2026-12-09에 devnet에서 위 결과를 확인했습니다.
+
+**거래 하나씩 보기.** 설치 없이 Solana Explorer에서 바로 볼 수 있는 12.05 실행(스크러버 개조 20억원)의 거래입니다. 번호는 [`RUN.md`](runs/scrubber_2026-12-05/RUN.md)의 거래 번호입니다.
 
 | 확인할 것 | 거래 | 볼 곳 |
 |---|---|---|
@@ -316,6 +331,7 @@ cargo test --test fixtures -- --nocapture > ../../app/test/fixtures.txt
 cd ../../app && npm install && node build.mjs   # 데모 번들
 node test/xcheck.mjs                      # 웹 인코딩 ↔ Rust 직렬화 대조
 node test/readcheck.mjs ../runs/dump_2026-11-19.json   # devnet 계정 원본 → 데모 판독 대조
+node test/live.mjs                        # devnet을 직접 읽어 실행 기록과 대조(지갑 없음)
 python3 test/e2e.py                       # 화면 점검(시나리오 14단계, devnet 판독, 모바일 넘침, 오류)
 ```
 
@@ -327,6 +343,7 @@ python3 test/e2e.py                       # 화면 점검(시나리오 14단계,
 | 웹 인코딩 대조 `xcheck.mjs` | 명령 7종 7/7 바이트 일치, 계정 3종 필드 순서대로 판독 |
 | devnet 원본 판독 `readcheck.mjs` | 11.19 SEA 계정 원본을 같은 값(집행 100억원, 통제 80억원, 거절 5건, 잠금)으로 읽음 |
 | devnet 15단계 검산 | 단계마다 체인 계정을 다시 읽어 38/38 일치(12.05) |
+| devnet 대조 `live.mjs` | 두 프로그램 실행 가능, 12.05 거래 49/49건 기록과 일치, 11.19 계정 22/22개 원본과 바이트 일치(2026-12-09) |
 
 ## 한계 (정직하게)
 
@@ -367,6 +384,7 @@ devnet이 새 배포에 sBPF v3 형식을 요구하면, Anchor CLI로 v3 빌드�
 | `demo/bridge/index.html` | 정부 교량 건설공사 선금 데모(설계 시뮬레이션, 한 파일) |
 | `docs/img/` | README의 화면 그림 |
 | `.github/workflows/ci.yml` | 자동 시험(단위 시험, 인코딩 대조, 계정 판독, 데모 빌드) |
+| `.github/workflows/devnet.yml` | devnet 대조(`app/test/live.mjs`)를 올릴 때마다 실행 |
 | `playground/client.ts` | Solana Playground에서 14단계를 devnet에 실행하는 클라이언트 |
 | `runs/` | devnet 실행 기록(거래 서명·Explorer 링크), 11.19 SEA 계정 원본, 12.05 15단계 기록 |
 
@@ -389,6 +407,8 @@ devnet이 새 배포에 sBPF v3 형식을 요구하면, Anchor CLI로 v3 빌드�
 **What it is.** One SEA per contract on Solana. Payments leave only when all SEA conditions pass; rejections are recorded onchain with a reason code instead of reverting; every payment segment carries a control coefficient, so the remaining risk exposure (total budget − controlled amount) is readable onchain. Guarantors and banks can set limits and premiums from that number. Guarantee.ai is designed to hold no funds (the demo upgrade authority is not yet revoked) and does not sell or broker guarantees; any cover is written by guarantors.
 
 **Evidence.** Two devnet runs: (1) SEA layer alone, 14-step shipbuilding-supplier scenario, 25 transactions, 2026-11-19; (2) SEA layer plus token layer, 15-step scrubber retrofit scenario (KRW 2.0bn), 49 transactions (including two lease-payment receipts of KRW 36m, each distributed pro rata), 38/38 onchain checks, 2026-12-05. Rust unit tests 7/7; instruction encoding in the web demo matches Rust serialization byte-for-byte (7/7).
+
+**Verify in one line.** `node app/test/live.mjs` reads Solana devnet directly (no wallet, no install) and checks that both programs are executable, that all 49 transactions of the 2026-12-05 run ended as recorded (including the two onchain rejections, errors 6015 and 6021), and that the 22 accounts of the 2026-11-19 SEA are byte-identical to the dump in this repository. GitHub Actions repeats it on every push (the `devnet` badge).
 
 **Verify in three minutes.** See the table in [3분에 확인하기](#3분에-확인하기): a passing payment (tx 12), an undocumented request recorded as a successful transaction with reason code 6 and no token movement (tx 16), verifier confirmations as separate transactions (tx 13, 15, 20), an over-issuance rejected onchain with error 6015 (tx 33), and a lease payment received and distributed pro rata (tx 36–38).
 

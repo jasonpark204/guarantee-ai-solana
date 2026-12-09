@@ -1,0 +1,23 @@
+name: devnet
+
+# Solana devnet을 직접 읽어 실행 기록(runs/)과 대조한다. 지갑도 비밀값도 쓰지 않는다.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    name: devnet state matches the committed run records
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read devnet and compare
+        run: node app/test/live.mjs
