@@ -43,7 +43,7 @@ export const SCRIPT = [
   { type: 'anomaly', target: 'outfit',
     title: '운영자 · 미음기자재 지급에 이상신호 표시' },
   { type: 'state', state: 'hold', target: 'outfit',
-    title: '운영자 · 같은 구간을 사유로 금고 보류' },
+    title: '운영자 · 같은 구간을 사유로 SEA 보류' },
   { type: 'request', payee: 'labor', category: 2, amount: 5 * EOK, evidence: 'none',
     title: '보류 중 · 다대인력 노무비 5억원' },
   { type: 'state', state: 'active',
@@ -51,20 +51,20 @@ export const SCRIPT = [
   { type: 'request', payee: 'steel', category: 0, amount: 10 * EOK, evidence: 'doc',
     title: '수영강판 · 후판 10억원 · 납품 확인서 첨부' },
   { type: 'state', state: 'locked',
-    title: '운영자 · 계약 해지로 금고 잠금' },
+    title: '운영자 · 계약 해지로 SEA 잠금' },
   { type: 'request', payee: 'steel', category: 0, amount: 5 * EOK, evidence: 'doc',
     title: '잠금 뒤 · 수영강판 후판 5억원' },
 ];
 
 export const REASONS = {
-  0: '금고조건을 모두 만족해 지급했습니다',
-  1: '금고가 활성상태가 아닙니다',
+  0: 'SEA 조건을 모두 만족해 지급했습니다',
+  1: 'SEA가 활성상태가 아닙니다',
   2: '집행기간 밖입니다',
   3: '화이트리스트에 없는 받는 곳입니다(KYC 전)',
   4: '허용되지 않은 카테고리입니다',
   5: '카테고리 한도를 넘습니다',
   6: '오프체인 증빙 참조값이 없습니다',
-  7: '금고 잔액이 부족합니다',
+  7: 'SEA 잔액이 부족합니다',
 };
 
 export function evidenceText(step, payeeLabel) {

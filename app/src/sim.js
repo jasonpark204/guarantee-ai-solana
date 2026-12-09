@@ -1,4 +1,4 @@
-// 시뮬레이션 엔진: 금고 프로그램(lib.rs)과 같은 규칙을 브라우저 안에서 재현한다.
+// 시뮬레이션 엔진: SEA 프로그램(lib.rs)과 같은 규칙을 브라우저 안에서 재현한다.
 import { SCENARIO, BPS, PARTIAL_BPS } from './scenario.js';
 
 export function evaluate(r) {
@@ -62,7 +62,7 @@ export function createSimEngine() {
       s.contribution = nc; s.coefBps = PARTIAL_BPS;
     },
     async setState(state, i) {
-      if (v.state === 'locked') throw new Error('금고가 잠겨 있습니다');
+      if (v.state === 'locked') throw new Error('SEA가 잠겨 있습니다');
       if (v.state === state) throw new Error('이미 같은 상태입니다');
       if (i != null) {
         if (state === 'active') throw new Error('활성으로 되돌릴 때는 사유 구간을 지정할 수 없습니다');

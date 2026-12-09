@@ -8,12 +8,12 @@ import {
 if (typeof window !== 'undefined' && !window.Buffer) window.Buffer = Buffer;
 
 const $ = (id) => document.getElementById(id);
-// devnet에 배포한 프로그램과, 그 프로그램으로 시나리오 14단계를 실제로 돌린 금고(2026-11-19 실행)
+// devnet에 배포한 프로그램과, 그 프로그램으로 시나리오 14단계를 실제로 돌린 SEA(2026-11-19 실행)
 const DEFAULT_PROGRAM_ID = '3Xt2VczMskvymWUzv8qMGfoQ1mERn6PFNN1FAutFA4Ug';
 const DEFAULT_VAULT = 'DQuLTN6FuGws5HHsaWA2jPeydVWvngWztJCNCRyhh5c9';
 const PID_KEY = 'gai_demo_program_id';
 const RHO = 0.95;
-const CHECKS = ['활성 상태', '집행기간', '화이트리스트', '카테고리', '카테고리 한도', '증빙 참조값', '금고 잔액'];
+const CHECKS = ['활성 상태', '집행기간', '화이트리스트', '카테고리', '카테고리 한도', '증빙 참조값', 'SEA 잔액'];
 
 const ui = {
   mode: 'sim', dv: 'read', engine: createSimEngine(), step: 0, busy: false, results: [], last: null,
@@ -123,7 +123,7 @@ function flowPulse(seg) {
   setTimeout(() => { pop.remove(); li.classList.remove('deny'); }, 1500);
 }
 
-// ───────── 금고 상태 ─────────
+// ───────── SEA 상태 ─────────
 async function render() {
   let s = null;
   try { s = await ui.engine.read(); } catch (e) { log('상태 읽기 실패: ' + e.message, 'no'); }
@@ -133,8 +133,8 @@ async function render() {
   $('btnSetup').disabled = ui.busy || ro || (ui.mode === 'devnet' && !ui.connected);
   $('setupDone').hidden = !ready;
   $('btnSetup').hidden = ready;
-  if (ready && s.vault) $('setupDone').innerHTML = `✓ ${ro ? 'devnet 금고를 읽었습니다' : '금고 준비됨'} · <a href="${explorerAddr(s.vault)}" target="_blank" rel="noopener">금고 ${short(s.vault)}</a>`;
-  else if (ready) $('setupDone').textContent = '✓ 금고 준비됨 · 선금 200억원 예치 · 협력사 4곳 화이트리스트';
+  if (ready && s.vault) $('setupDone').innerHTML = `✓ ${ro ? 'devnet SEA를 읽었습니다' : 'SEA 준비됨'} · <a href="${explorerAddr(s.vault)}" target="_blank" rel="noopener">SEA ${short(s.vault)}</a>`;
+  else if (ready) $('setupDone').textContent = '✓ SEA 준비됨 · 선금 200억원 예치 · 협력사 4곳 화이트리스트';
   ['cardScript', 'cardFree', 'cardOps'].forEach((id) => { $(id).style.opacity = ro ? '.55' : ''; });
   renderScript();
   for (const id of ['lastResult', 'lastMirror']) {
@@ -146,7 +146,7 @@ async function render() {
   const badge = $('stBadge');
   const vault = $('fvVault');
   if (!ready) {
-    badge.textContent = '준비 전'; badge.className = 'badge'; vault.className = 'fv-vault'; $('fvLabel').textContent = '금고';
+    badge.textContent = '준비 전'; badge.className = 'badge'; vault.className = 'fv-vault'; $('fvLabel').textContent = 'SEA';
     ['nTotal', 'nFunded', 'nExec', 'nBal', 'expo', 'ctrl'].forEach((id) => { $(id).textContent = '-'; });
     $('barCtrl').style.width = '0%'; $('barPart').style.width = '0%'; $('barCtrl').parentElement.classList.add('idle');
     $('cats').innerHTML = ''; $('segs').innerHTML = ''; $('audit').textContent = ''; $('opSeg').innerHTML = ''; $('byPayee').innerHTML = '';
@@ -155,7 +155,7 @@ async function render() {
     return;
   }
   badge.textContent = STATE_KO[s.state]; badge.className = 'badge ' + s.state;
-  vault.className = 'fv-vault ' + s.state; $('fvLabel').textContent = '금고 · ' + STATE_KO[s.state];
+  vault.className = 'fv-vault ' + s.state; $('fvLabel').textContent = 'SEA · ' + STATE_KO[s.state];
   $('barCtrl').parentElement.classList.remove('idle');
   $('nTotal').textContent = won(s.total);
   $('nFunded').textContent = won(s.funded);
@@ -188,7 +188,7 @@ async function render() {
   ui.lastSegCount = s.segments.length;
 
   const auditOk = s.funded === s.executed + s.balance;
-  $('audit').innerHTML = `감사 · 예치 ${won(s.funded)} = 집행 ${won(s.executed)} + 금고 잔액 ${won(s.balance)} <b class="${auditOk ? 'ok' : 'no'}">${auditOk ? '일치' : '불일치'}</b> · 거절 ${s.rejected}건`;
+  $('audit').innerHTML = `감사 · 예치 ${won(s.funded)} = 집행 ${won(s.executed)} + SEA 잔액 ${won(s.balance)} <b class="${auditOk ? 'ok' : 'no'}">${auditOk ? '일치' : '불일치'}</b> · 거절 ${s.rejected}건`;
 
   const by = {};
   s.segments.forEach((x) => {
@@ -218,7 +218,7 @@ function renderGuar(s) {
   const R = ui.R;
   $('rVal').textContent = R.toFixed(2);
   $('limVal').textContent = ui.limit + '억원';
-  if (!s) { ['gExpo', 'gRwe', 'gRate'].forEach((id) => { $(id).textContent = '-'; }); $('gVerdict').className = 'verdict'; $('gVerdict').textContent = '금고를 준비하면 판정이 나옵니다'; return; }
+  if (!s) { ['gExpo', 'gRwe', 'gRate'].forEach((id) => { $(id).textContent = '-'; }); $('gVerdict').className = 'verdict'; $('gVerdict').textContent = 'SEA를 준비하면 판정이 나옵니다'; return; }
   let expo = Math.max(0, s.total - s.controlled);
   if (ui.rho) expo += Math.round(s.controlled * (1 - RHO));
   const rwe = Math.round(expo * R);
@@ -296,7 +296,7 @@ async function runStep() {
     const a = await ui.engine.read();
     const why = i != null ? ` · 사유 구간 #${i + 1} 통제계수 0` : '';
     ui.check = null;
-    ui.last = { cls: step.state === 'active' ? 'ok' : 'warn', text: `금고 ${STATE_KO[s.state]} → ${STATE_KO[step.state]}${why} · 위험노출액 ${won(Math.max(0, a.total - a.controlled))}` };
+    ui.last = { cls: step.state === 'active' ? 'ok' : 'warn', text: `SEA ${STATE_KO[s.state]} → ${STATE_KO[step.state]}${why} · 위험노출액 ${won(Math.max(0, a.total - a.controlled))}` };
     log(ui.last.text, ui.last.cls);
     res = { cls: ui.last.cls, tag: STATE_KO[step.state] };
   }
@@ -307,7 +307,7 @@ async function runStep() {
 async function setup() {
   ui.step = 0; ui.results = []; ui.last = null; ui.check = null;
   await ui.engine.setup((m) => log(m));
-  ui.last = { cls: 'ok', text: '금고 생성 · 선금 200억원 예치 · 협력사 4곳 화이트리스트 등록 완료 · 위험노출액 200억원' };
+  ui.last = { cls: 'ok', text: 'SEA 생성 · 선금 200억원 예치 · 협력사 4곳 화이트리스트 등록 완료 · 위험노출액 200억원' };
   log(ui.last.text, 'ok');
 }
 
@@ -333,8 +333,8 @@ function switchMode(mode) {
   document.querySelectorAll('.mode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
   $('devnetCard').hidden = mode !== 'devnet';
   $('modeNote').textContent = mode === 'devnet'
-    ? 'Solana devnet: 배포한 금고 프로그램을 실제로 읽고 호출합니다. 모든 판정은 체인 위의 프로그램이 합니다.'
-    : '시뮬레이션: 지갑 없이 금고 프로그램과 같은 규칙으로 브라우저에서 재현합니다.';
+    ? 'Solana devnet: 배포한 SEA 프로그램을 실제로 읽고 호출합니다. 모든 판정은 체인 위의 프로그램이 합니다.'
+    : '시뮬레이션: 지갑 없이 SEA 프로그램과 같은 규칙으로 브라우저에서 재현합니다.';
   resetView();
   if (mode === 'sim') ui.engine = createSimEngine();
   else switchDv(ui.dv);
@@ -417,7 +417,7 @@ function bind() {
     await ui.engine.setState(state, i);
     const a = await ui.engine.read();
     ui.check = null;
-    ui.last = { cls: state === 'active' ? 'ok' : 'warn', text: `금고 ${STATE_KO[b.state]} → ${STATE_KO[state]}${i != null ? ` · 사유 구간 #${i + 1} 통제계수 0` : ''} · 위험노출액 ${won(a.total - a.controlled)}` };
+    ui.last = { cls: state === 'active' ? 'ok' : 'warn', text: `SEA ${STATE_KO[b.state]} → ${STATE_KO[state]}${i != null ? ` · 사유 구간 #${i + 1} 통제계수 0` : ''} · 위험노출액 ${won(a.total - a.controlled)}` };
     log(ui.last.text, ui.last.cls);
   });
   $('opHold').addEventListener('click', st('hold'));
@@ -434,9 +434,9 @@ function bind() {
     if (!DEFAULT_PROGRAM_ID || !DEFAULT_VAULT) throw new Error('아직 devnet 기록이 연결되지 않았습니다');
     ui.engine = createReadonlyEngine({ programId: DEFAULT_PROGRAM_ID, vault: DEFAULT_VAULT });
     const s = await ui.engine.read();
-    if (!s) throw new Error('devnet에서 금고를 찾지 못했습니다');
+    if (!s) throw new Error('devnet에서 SEA를 찾지 못했습니다');
     ui.check = null;
-    ui.last = { cls: 'ok', text: `devnet 금고를 읽었습니다 · 지급구간 ${s.segments.length}건 · 금고 ${STATE_KO[s.state]} · 위험노출액 ${won(Math.max(0, s.total - s.controlled))}` };
+    ui.last = { cls: 'ok', text: `devnet SEA를 읽었습니다 · 지급구간 ${s.segments.length}건 · SEA ${STATE_KO[s.state]} · 위험노출액 ${won(Math.max(0, s.total - s.controlled))}` };
     log(ui.last.text, 'ok', explorerAddr(s.vault));
   }));
   let saved = DEFAULT_PROGRAM_ID;

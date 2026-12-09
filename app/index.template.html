@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>계약별 선금 금고 · Solana devnet 데모 | guarantee.ai</title>
-<meta name="description" content="계약 하나마다 금고 하나. 선금은 계약서에 적힌 대로만 나갑니다. 조선·해양기자재 협력사 시나리오로 보는 Solana 금고 데모.">
-<meta property="og:title" content="계약 하나마다 금고 하나 · Solana 데모">
-<meta property="og:description" content="선금은 계약서에 적힌 대로만 나갑니다. 지급 한 건마다 위험노출액이 다시 계산되는 계약별 선금 금고.">
+<title>온체인 볼트 SEA · Solana devnet 데모 | Guarantee.ai</title>
+<meta name="description" content="계약 하나마다 SEA 하나. 선금은 계약서에 적힌 대로만 나갑니다. 조선·해양기자재 협력사 시나리오로 보는 Solana SEA 데모.">
+<meta property="og:title" content="계약 하나마다 SEA 하나 · Solana 데모">
+<meta property="og:description" content="선금은 계약서에 적힌 대로만 나갑니다. 지급 한 건마다 위험노출액이 다시 계산되는 계약별 선금 SEA.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Guarantee.ai">
 <meta property="og:url" content="https://guarantee.ai.kr/demo/">
@@ -191,7 +191,7 @@
 <body>
 <header class="top">
   <a class="brand" href="https://guarantee.ai.kr/" title="guarantee.ai.kr 홈으로">guarantee.<i>ai</i></a>
-  <span class="sep">계약별 선금 금고 · Solana 데모</span>
+  <span class="sep"><b style="color:#fff">SEA</b> (Secure Execution Assurance) · 계약별 선금 온체인 볼트 · Solana 데모</span>
   <div class="mode" role="group" aria-label="실행 방식">
     <button type="button" data-mode="sim" aria-pressed="true">시뮬레이션</button>
     <button type="button" data-mode="devnet" aria-pressed="false">Solana devnet</button>
@@ -201,12 +201,12 @@
 <section class="intro">
   <div>
     <p class="pill">Solana devnet · 등록특허 제10-3048854호 실시 데모</p>
-    <h1>계약 하나마다 금고 하나.<br>선금은 계약서에 적힌 대로만 나갑니다.</h1>
-    <p>부산·경남 조선·해양기자재 협력사 시나리오입니다. 선주가 낸 선금 200억원을 계약별 금고에 넣고, 조선사가 협력사에 지급을 요청할 때마다 금고가 조건을 확인합니다. 조건이 하나라도 어긋나면 돈은 나가지 않고 거절 기록만 남습니다. 지급 한 건마다 위험노출액이 어떻게 바뀌는지 금고 상태 칸에서 바로 봅니다.</p>
-    <p class="en">Advance payments that move only as the contract says — one vault per contract, on Solana.</p>
-    <p class="note" id="modeNote">시뮬레이션: 지갑 없이 금고 프로그램과 같은 규칙으로 브라우저에서 재현합니다.</p>
+    <h1>계약 하나마다 온체인 볼트 SEA 하나.<br>선금은 계약서에 적힌 대로만 나갑니다.</h1>
+    <p>부산·경남 조선·해양기자재 협력사 시나리오입니다. 선주가 낸 선금 200억원을 계약별 SEA에 넣고, 조선사가 협력사에 지급을 요청할 때마다 SEA가 조건을 확인합니다. 조건이 하나라도 어긋나면 돈은 나가지 않고 거절 기록만 남습니다. 지급 한 건마다 위험노출액이 어떻게 바뀌는지 SEA 상태 칸에서 바로 봅니다.</p>
+    <p class="en">Advance payments that move only as the contract says — one SEA (Secure Execution Assurance), an on-chain vault per contract, on Solana.</p>
+    <p class="note" id="modeNote">시뮬레이션: 지갑 없이 SEA 프로그램과 같은 규칙으로 브라우저에서 재현합니다.</p>
   </div>
-  <svg class="hero-art" viewBox="0 0 300 180" role="img" aria-label="계약서에서 금고를 거쳐 협력사로 대금이 나가는 그림">
+  <svg class="hero-art" viewBox="0 0 300 180" role="img" aria-label="계약서에서 SEA를 거쳐 협력사로 대금이 나가는 그림">
     <defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs>
     <rect x="6" y="40" width="58" height="76" rx="6" fill="#fff" stroke="#D5DCE6"/>
     <rect x="16" y="54" width="38" height="5" rx="2" fill="#C9D2DE"/><rect x="16" y="66" width="30" height="5" rx="2" fill="#C9D2DE"/><rect x="16" y="78" width="34" height="5" rx="2" fill="#C9D2DE"/>
@@ -230,7 +230,7 @@
 </section>
 
 <section class="why" aria-label="왜 Solana인가">
-  <div><b>계약마다 금고 주소 하나</b><span>프로그램 주소(PDA)로 계약별 금고를 만들고, 그 주소만 선금을 내보낼 수 있습니다.</span></div>
+  <div><b>계약마다 SEA 주소 하나</b><span>프로그램 주소(PDA)로 계약별 SEA를 만들고, 그 주소만 선금을 내보낼 수 있습니다.</span></div>
   <div><b>지급 한 건마다 판정 기록</b><span>수수료가 낮고 확정이 빨라, 거절된 요청까지 체인에 남겨도 부담이 없습니다.</span></div>
   <div><b>원화 디지털자산에 그대로</b><span>SPL 토큰 표준을 쓰므로 제도화되는 원화 스테이블코인·예금토큰에 붙일 수 있습니다.</span></div>
 </section>
@@ -244,9 +244,9 @@
         <button type="button" class="ghost" id="dvTabRun" aria-pressed="false">직접 실행</button>
       </div>
       <div id="dvRead">
-        <p class="hint" style="margin-top:0">이 데모의 금고 프로그램으로 devnet에서 시나리오를 실제로 돌린 금고입니다. 지갑 없이 체인에서 바로 읽습니다.</p>
-        <dl><dt>프로그램</dt><dd id="roProgram">-</dd><dt>금고</dt><dd id="roVault">-</dd></dl>
-        <button type="button" class="primary" id="btnReadChain">devnet에서 금고 읽어 오기</button>
+        <p class="hint" style="margin-top:0">이 데모의 SEA 프로그램으로 devnet에서 시나리오를 실제로 돌린 SEA입니다. 지갑 없이 체인에서 바로 읽습니다.</p>
+        <dl><dt>프로그램</dt><dd id="roProgram">-</dd><dt>SEA</dt><dd id="roVault">-</dd></dl>
+        <button type="button" class="primary" id="btnReadChain">devnet에서 SEA 읽어 오기</button>
       </div>
       <div id="dvRun" hidden>
         <div class="row">
@@ -255,17 +255,17 @@
         </div>
         <div class="row"><span>주소</span><b class="mono" id="walletAddr">연결 안 됨</b><button type="button" class="ghost" id="btnCopyAddr">주소 복사</button></div>
         <div class="row"><span>잔액</span><b id="solBal">-</b><button type="button" class="ghost" id="btnBal">새로고침</button></div>
-        <p class="hint">devnet SOL은 <a href="https://faucet.solana.com" target="_blank" rel="noopener">faucet.solana.com</a>에서 위 주소로 받습니다(금고 준비와 시나리오에 약 0.1 SOL). 데모 지갑은 이 브라우저에만 저장되는 devnet 전용 키이며 가치가 없습니다.</p>
-        <label for="programId">금고 프로그램 주소(Program ID)</label>
+        <p class="hint">devnet SOL은 <a href="https://faucet.solana.com" target="_blank" rel="noopener">faucet.solana.com</a>에서 위 주소로 받습니다(SEA 준비와 시나리오에 약 0.1 SOL). 데모 지갑은 이 브라우저에만 저장되는 devnet 전용 키이며 가치가 없습니다.</p>
+        <label for="programId">SEA 프로그램 주소(Program ID)</label>
         <input id="programId" type="text" placeholder="배포한 프로그램 주소" autocomplete="off" spellcheck="false">
       </div>
     </section>
 
     <section class="card" id="cardSetup">
-      <h2><span class="n">1</span>계약서에서 금고 파라미터를 뽑습니다</h2>
+      <h2><span class="n">1</span>계약서에서 SEA 파라미터를 뽑습니다</h2>
       <table class="params" id="params"></table>
       <ul class="payees" id="payees"></ul>
-      <button type="button" class="primary" id="btnSetup">금고 만들기 → 선금 200억원 예치 → 협력사 등록·KYC</button>
+      <button type="button" class="primary" id="btnSetup">SEA 만들기 → 선금 200억원 예치 → 협력사 등록·KYC</button>
       <p class="done" id="setupDone" hidden></p>
     </section>
 
@@ -310,11 +310,11 @@
 
   <div class="col view">
     <section class="card" aria-live="polite">
-      <div class="st-head"><h2>금고 상태</h2><span class="badge" id="stBadge">준비 전</span></div>
+      <div class="st-head"><h2>SEA 상태</h2><span class="badge" id="stBadge">준비 전</span></div>
       <div class="flow" aria-hidden="true">
         <div class="fv-src"><b>선주</b>발주자</div>
         <div class="fv-arrow a1"></div>
-        <div class="fv-vault" id="fvVault"><svg viewBox="0 0 46 46"><rect class="body" x="5" y="9" width="36" height="30" rx="6" fill="#EEF1F5" stroke="#A7B1BE" stroke-width="2"/><circle cx="23" cy="24" r="7" fill="none" stroke="#33445A" stroke-width="2"/><path d="M23 17v3M23 28v3M16 24h3M27 24h3" stroke="#33445A" stroke-width="1.6"/><rect x="9" y="39" width="6" height="4" rx="1" fill="#A7B1BE"/><rect x="31" y="39" width="6" height="4" rx="1" fill="#A7B1BE"/></svg><span id="fvLabel">금고</span></div>
+        <div class="fv-vault" id="fvVault"><svg viewBox="0 0 46 46"><rect class="body" x="5" y="9" width="36" height="30" rx="6" fill="#EEF1F5" stroke="#A7B1BE" stroke-width="2"/><circle cx="23" cy="24" r="7" fill="none" stroke="#33445A" stroke-width="2"/><path d="M23 17v3M23 28v3M16 24h3M27 24h3" stroke="#33445A" stroke-width="1.6"/><rect x="9" y="39" width="6" height="4" rx="1" fill="#A7B1BE"/><rect x="31" y="39" width="6" height="4" rx="1" fill="#A7B1BE"/></svg><span id="fvLabel">SEA</span></div>
         <div class="fv-arrow"></div>
         <ul class="fv-payees" id="fvPayees"></ul>
       </div>
@@ -322,7 +322,7 @@
         <div><span>총 예산</span><b id="nTotal">-</b></div>
         <div><span>예치</span><b id="nFunded">-</b></div>
         <div><span>집행</span><b id="nExec">-</b></div>
-        <div><span>금고 잔액</span><b id="nBal">-</b></div>
+        <div><span>SEA 잔액</span><b id="nBal">-</b></div>
       </div>
       <div class="expo"><span>위험노출액</span><b id="expo">-</b><small>= 총 예산 − 통제범위 내 금액 <span id="ctrl">-</span></small></div>
       <div class="bar" aria-hidden="true"><i id="barCtrl"></i><u id="barPart"></u></div>
@@ -338,7 +338,7 @@
       <p class="audit" id="audit"></p>
       <p class="sub-h">협력사별 받은 대금 <span class="tag">특허출원 중</span></p>
       <div class="tblwrap"><table id="byPayee"></table></div>
-      <p class="hint">금고에서 계약대로 받은 대금 기록은 협력사의 이행 이력이 됩니다. 이 이력을 금융의 신호로 쓰는 방식은 특허출원 중입니다.</p>
+      <p class="hint">SEA에서 계약대로 받은 대금 기록은 협력사의 이행 이력이 됩니다. 이 이력을 금융의 신호로 쓰는 방식은 특허출원 중입니다.</p>
     </section>
 
     <section class="card guar">

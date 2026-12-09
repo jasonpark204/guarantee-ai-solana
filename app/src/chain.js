@@ -1,4 +1,4 @@
-// devnet 엔진: 금고 프로그램 명령을 직접 인코딩해 보낸다(IDL 불필요).
+// devnet 엔진: SEA 프로그램 명령을 직접 인코딩해 보낸다(IDL 불필요).
 import {
   Connection, PublicKey, Keypair, Transaction, TransactionInstruction,
   SystemProgram, SYSVAR_RENT_PUBKEY, LAMPORTS_PER_SOL, clusterApiUrl,
@@ -269,7 +269,7 @@ export function burnerWallet() {
   };
 }
 
-// 금고 계정과 지급구간을 읽어 화면 상태로 바꾼다. 협력사 이름은 체인의 화이트리스트 기록에서 읽는다.
+// SEA 계정과 지급구간을 읽어 화면 상태로 바꾼다. 협력사 이름은 체인의 화이트리스트 기록에서 읽는다.
 export async function readVaultState(conn, programId, vaultKey, knownPayees = null) {
   const p = pdasFromVault(programId, vaultKey);
   const info = await conn.getAccountInfo(p.vault);
