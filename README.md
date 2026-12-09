@@ -2,6 +2,8 @@
 
 Guarantee.ai
 
+[![tests](https://github.com/jasonpark204/guarantee-ai-solana/actions/workflows/ci.yml/badge.svg)](https://github.com/jasonpark204/guarantee-ai-solana/actions/workflows/ci.yml)
+
 [▶ 피칭 영상](https://youtu.be/SN7UhTwHH8k) · [▶ 데모 영상(2분 13초)](https://youtu.be/m6Tzv2OiEIw) · [웹 데모](https://guarantee.ai.kr/demo/) · [정부 교량 선금 데모](https://guarantee.ai.kr/demo/bridge/) · [홈페이지](https://guarantee.ai.kr) · [English](#for-reviewers-english)
 
 **계약 대금이 토큰으로 결제되면, 금융기관은 사후 서류가 아니라 자금 흐름을 실시간으로 봅니다.**
@@ -317,6 +319,8 @@ node test/readcheck.mjs ../runs/dump_2026-11-19.json   # devnet 계정 원본 �
 python3 test/e2e.py                       # 화면 점검(시나리오 14단계, devnet 판독, 모바일 넘침, 오류)
 ```
 
+위 시험 가운데 단위 시험, 웹 인코딩 대조, devnet 원본 판독, 데모 빌드는 올릴 때마다 GitHub Actions가 다시 돌립니다([tests](https://github.com/jasonpark204/guarantee-ai-solana/actions/workflows/ci.yml), 2026-12-09 추가).
+
 | 시험 | 결과(2026-12-06 다시 실행) |
 |---|---|
 | 단위 시험 `cargo test` | 7/7 통과: 조건별 거절, 조건 충족 시 지급, 한도에 이미 쓴 금액 반영, 증빙이 필요 없는 카테고리, 통제계수에 따른 노출액, 계정 크기와 직렬화 일치, 프로그램 ID |
@@ -336,6 +340,7 @@ python3 test/e2e.py                       # 화면 점검(시나리오 14단계,
 
 ## 데모 화면 쓰기
 
+- `demo/bridge/index.html`: 정부 교량 건설공사 선금 12단계. → 키로 넘깁니다(설계 시뮬레이션, devnet 미실행).
 - `demo/index.html`을 브라우저로 엽니다.
 - **시뮬레이션**: 지갑 없이 SEA 프로그램과 같은 규칙으로 재현합니다. 「SEA 만들기」 → 「다음 단계 실행」을 차례로 누르거나 「자동 재생」을 누릅니다.
 - **Solana devnet · 실제 기록 보기**: 지갑 없이 11.19 SEA를 읽어 지급구간, 거절 사유, 위험노출액을 그대로 보여 줍니다. SEA와 지급구간마다 Solana Explorer 링크가 붙습니다.
@@ -359,6 +364,9 @@ devnet이 새 배포에 sBPF v3 형식을 요구하면, Anchor CLI로 v3 빌드�
 | `programs/contract_vault/` | SEA 프로그램 소스와 시험. devnet에 배포한 소스와 같습니다 |
 | `app/` | 웹 데모 소스(시뮬레이션 + devnet 모드), 번들 스크립트, 대조 시험 |
 | `demo/index.html` | 바로 여는 데모 화면(스크립트를 한 파일에 담음) |
+| `demo/bridge/index.html` | 정부 교량 건설공사 선금 데모(설계 시뮬레이션, 한 파일) |
+| `docs/img/` | README의 화면 그림 |
+| `.github/workflows/ci.yml` | 자동 시험(단위 시험, 인코딩 대조, 계정 판독, 데모 빌드) |
 | `playground/client.ts` | Solana Playground에서 14단계를 devnet에 실행하는 클라이언트 |
 | `runs/` | devnet 실행 기록(거래 서명·Explorer 링크), 11.19 SEA 계정 원본, 12.05 15단계 기록 |
 
