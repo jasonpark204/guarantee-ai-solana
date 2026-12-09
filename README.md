@@ -43,6 +43,7 @@ flowchart LR
 |---|---|---|
 | **SEA 층** (`programs/contract_vault`) | **등록특허 제10-3048854호** 「프로젝트 자금의 스마트 컨트랙트 기반 집행 관리 시스템」 (대한민국, 2026.11.11 등록) | 소스, 시험, devnet 실행 기록 |
 | 토큰 층 | 특허출원 중(출원공개 전) | 프로그램 주소, 실행 기록, 결과만 |
+| 해외 | **PCT 국제출원 중** · 등록특허 제10-3048854호를 기초로 한 국제출원 PCT/KR2026/019714 | 국제공개 전 |
 
 SEA 층은 등록된 권리의 실시예입니다. 코드 열람이나 실행의 허락은 특허 실시의 허락을 포함하지 않습니다([`LICENSE`](LICENSE)). 공공 발주기관에는 무상 실시를 허락하는 방침이고, 시스템을 구축·운영하는 사업자와 금융기관은 협의 대상입니다.
 
@@ -398,7 +399,7 @@ devnet이 새 배포에 sBPF v3 형식을 요구하면, Anchor CLI로 v3 빌드�
 
 **Fit with public procurement.** Korea's 2026 advance-payment reform (use plans, dedicated accounts, staged release, usage checks, direct subcontractor shares, clawback) maps onto SEA item by item; the patent was filed before the reform. Put that account-based system on chain and it is the SEA. No rule yet recognises the SEA record as evidence.
 
-**Rights.** The SEA layer in this repository implements **granted Korean Patent No. 10-3048854** (registered 11 November 2026). The token layer is patent pending and its source is not published. Viewing or running the code does not grant a licence to practise the patent.
+**Rights.** The SEA layer in this repository implements **granted Korean Patent No. 10-3048854** (registered 11 November 2026), and an international application under the PCT based on it is pending (PCT/KR2026/019714). The token layer is patent pending and its source is not published. Viewing or running the code does not grant a licence to practise the patent.
 
 **SEA.** SEA (Secure Execution Assurance) is an on-chain vault that controls disbursement with a programmable contract and connects its record to guarantee and credit underwriting. An escrow holds money; SEA governs how it is spent and hands the record to lenders and guarantors. This repository implements it; Guarantee.ai is the team name. "Assurance" means assurance that funds are executed as contracted, not a guarantee: guarantors provide the cover.
 
@@ -424,7 +425,7 @@ devnet이 새 배포에 sBPF v3 형식을 요구하면, Anchor CLI로 v3 빌드�
 
 ## 권리와 고지
 
-- 이 저장소의 SEA 층은 등록특허 제10-3048854호(프로젝트 자금의 스마트 컨트랙트 기반 집행 관리 시스템)의 실시예입니다. 코드 열람이나 실행의 허락은 특허 실시의 허락을 포함하지 않습니다(`LICENSE`).
+- 이 저장소의 SEA 층은 등록특허 제10-3048854호(프로젝트 자금의 스마트 컨트랙트 기반 집행 관리 시스템)의 실시예입니다. 같은 발명을 기초로 PCT 국제출원(PCT/KR2026/019714)을 했습니다. 코드 열람이나 실행의 허락은 특허 실시의 허락을 포함하지 않습니다(`LICENSE`).
 - 회사명, 선박, 기관은 모두 가상입니다. devnet 테스트 토큰은 가치가 없습니다.
 - 화면에서 「특허출원 중」으로 표시한 부분은 결과만 보여 주며, 작동 방식은 공개하지 않습니다.
 - Guarantee.ai는 보증을 판매하거나 중개하지 않습니다. 개인 연구이며 재직 회사와 무관합니다.
