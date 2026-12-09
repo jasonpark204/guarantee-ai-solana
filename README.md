@@ -135,7 +135,7 @@ flowchart LR
 
 데모 범위 밖이고 설계 방향입니다. 출원 전이거나 출원공개 전인 구성은 효과만 적습니다.
 
-- **리스료 납부**: 토큰증권의 품질은 리스료를 내는 수요처의 신용이 정합니다. 수요처가 받을 대금에서 리스료를 우선 충당하고, 다음 회차분을 적립하고, 부족하면 보증기관과 증권사에 즉시 알립니다. 리스료 수납과 지분 분배는 12.05 실행에 있습니다(36~38번, 44~46번).
+- **리스료 납부**: 리스채권 토큰증권의 신용도는 리스료를 내는 수요처의 신용이 정합니다. 수요처가 받을 대금에서 리스료를 우선 충당하고, 다음 회차분을 적립하고, 부족하면 보증기관과 증권사에 즉시 알립니다. 리스료 수납과 지분 분배는 12.05 실행에 있습니다(36~38번, 44~46번).
 - **토큰증권에 닿는 세 지점**: 발행 전에는 공정 확인이 선매입 자금 대출의 인출 조건이 되고, 발행 때는 청약 대금을 확인된 공정만큼만 집행하며, 운영 중에는 수요처가 다른 계약에서 받는 대금을 리스료에 연결합니다.
 - **AI 에이전트 경제**: 에이전트가 기업을 대신해 결제할 때 위임 범위(용도·한도·수취처)를 SEA 조건으로 고정하면, 범위 밖 지출은 집행되지 않고 금융기관은 그 거래에 보증과 여신을 붙일 근거를 얻습니다(특허출원 중).
 - **수출 대금과 공공 조달**: 스테이블코인으로 받은 수출 대금, 원화 토큰으로 집행되는 정부 발주 선금에 같은 SEA를 씁니다. 국내 규정 정비가 전제입니다.
@@ -213,8 +213,8 @@ flowchart LR
 | 4 | 공사 중 | 제작 2차 4억원(증빙)·운송 2억원 지급, 감리인·선주 확인 | SEA 잔액 8억원 · 검증 원가 12억원 | [17](https://explorer.solana.com/tx/5ENpJAygaVuprF9zTw4EeEEJyDz8xkxNFu3aePv4p3dezF5mcTH4DLfZuEve7Y3VDnmo7wAijRYBGqdEYv1j2Z5Y?cluster=devnet) · [18](https://explorer.solana.com/tx/2KuN1U1asisp4TZQaHw1bmNXS4K7QVdb6zuNSwJJUNNYDmtqrc7NA7gdPMxn5koErr1NpWKXv1psRtv9LSS8HWCg?cluster=devnet) · [19](https://explorer.solana.com/tx/383PLRCpBVSndceS24A5psjLpV3dSoAAJFv9Eb3SNNetTzyfnfjh5Q8JWZcpay5Vq5JJG3V46f8G1W5Fc8AdiwNX?cluster=devnet) · [20](https://explorer.solana.com/tx/rVTscEonF8PyD5rBL9HZcJJKiKNC6QffbeBFPXeY4at2SRwRd7RJQAEMFPEWMeEPRLwHtPSWotFjHjRZtvgxg3h?cluster=devnet) |
 | 5 | 공사 중 | 설치 1차 3억원 지급 → 이상 신호 → SEA 보류, 보류 중 요청 | SEA 잔액 5억원 · 보류 · SEA 거절(사유 1) | [21](https://explorer.solana.com/tx/tM3aG6zMmmiuhpYgDgZ9XLyVSmqZHbEe3phg8vt4R24X6Up1TKX4idijrv9sj8FmTQMfW9xdgxvRPqx9ZiZGPTH?cluster=devnet) · [22](https://explorer.solana.com/tx/ntV2hS7pZHNpf4KtjCK4zctswbch9PWRUxTWBFsixQ9G8tq8SZ15jhniW6RTjTWbKDwuqadgPj1W2AGHWyjEeNr?cluster=devnet) · [23](https://explorer.solana.com/tx/2zrEEtE6YvJVvm6Kkh77UjVWRCjzCPDziGVxPvuGLN7cdDUpjX8n2sGPR86gzj3At1NDmkRXaC1TrhYrxNZEoRkb?cluster=devnet) · [24](https://explorer.solana.com/tx/39FDV9cJfGueabPyTA8aqrYtWFPVx3MyxtX53m5KbDVFcBdA97VXRQXCjNhGXXM5o94tYEqnu1rgjZ95KacxXo2G?cluster=devnet) |
 | 6 | 공사 중 | 활성 복귀, 설치 2차 3억원·시운전 2억원 지급과 확인 | SEA 잔액 0원 · 검증 원가 20억원 | [25](https://explorer.solana.com/tx/5K9USpwERnJtiZ7VdjEFThkh52ryQFKcCDJWwWqasknwEStc2WFhPZw8PmXPAvunjor4E9VZXevHjkuhCJb5nr99?cluster=devnet) · [26](https://explorer.solana.com/tx/3w7bdYQ6Nt6UEXkUA16LcS5dvHUYxy2B2PQM3QBH49D7Q8HxYbdenpeQGYq7hEwVYbnuD8QKCPbhmuAuNKzt5Yvs?cluster=devnet) · [27](https://explorer.solana.com/tx/4T9LcuGR7hZd7qCKFKJGmGmREzTeLzHU1WhZChQEw9yG1k9DZ74GoNd67sT7dMryv3cwcVn2Pw5gXe2Y53qSXK8i?cluster=devnet) · [28](https://explorer.solana.com/tx/3hN3EVgWnP5XPDDa2WPEZtFXjV4WwxBa2xnMyj4PskY2AJCCBaS39cSHdJse8Rt9joNahRMEGLdvShBoA1izpYjU?cluster=devnet) · [29](https://explorer.solana.com/tx/2m5bFEq3CLZssai8CmAXxknatBumyLJEcms6wTMmBeDqSqx7kVPpfLuHJ2HMi69p25ogoMxQibTEmpV92FYCxzwa?cluster=devnet) · [30](https://explorer.solana.com/tx/53MhEsvbHJpanw9zNuh3uP9THGQJaVSSwMeuaJq4XwPFUiCkUQgFZFkJMLsXHAic62s2X2U1RK4yHLBuoCkQYaRB?cluster=devnet) |
-| 7 | 완공일 발행 | A 발행 | A 120,000개(12억원어치) · 발행 대금 12억원 리스사 회수 | [31](https://explorer.solana.com/tx/5YZ9vzDmT3dqKDoexw3hSDdFtVb3zswRKdHwznsry9s6mGexg56VJF397wbxuDa4t9Pb39VmFgHyHKDXqj6ojPkf?cluster=devnet) |
-| 8 | 완공일 발행 | B 발행, 원가를 넘는 추가 발행 시도 | B 60,000개(6억원어치) · 회수 누계 18억원 · 체인 거절(오류 6015) | [32](https://explorer.solana.com/tx/553Me9DDdcYG9wfweuapSi3jz1BcFpNCTx1RQjDCXTNfs5daKCFKWt4NogpLonVvvVxj5yMhEktodg8GmHpPuHq?cluster=devnet) · [33](https://explorer.solana.com/tx/3SNwsHaHC4G1WvHhLibwcHQvuFb3ettCuX9ChFQFCMf8HkHuUEFpGMFsvY53nd6M47MLdfsvq8BFiYqTPiQUNG2M?cluster=devnet) |
+| 7 | 완공일 발행 | A 발행 | A 120,000개(발행액 12억원) · 발행 대금 12억원 리스사 회수 | [31](https://explorer.solana.com/tx/5YZ9vzDmT3dqKDoexw3hSDdFtVb3zswRKdHwznsry9s6mGexg56VJF397wbxuDa4t9Pb39VmFgHyHKDXqj6ojPkf?cluster=devnet) |
+| 8 | 완공일 발행 | B 발행, 원가를 넘는 추가 발행 시도 | B 60,000개(발행액 6억원) · 회수 누계 18억원 · 체인 거절(오류 6015) | [32](https://explorer.solana.com/tx/553Me9DDdcYG9wfweuapSi3jz1BcFpNCTx1RQjDCXTNfs5daKCFKWt4NogpLonVvvVxj5yMhEktodg8GmHpPuHq?cluster=devnet) · [33](https://explorer.solana.com/tx/3SNwsHaHC4G1WvHhLibwcHQvuFb3ettCuX9ChFQFCMf8HkHuUEFpGMFsvY53nd6M47MLdfsvq8BFiYqTPiQUNG2M?cluster=devnet) |
 | 9 | 운항 | 2차 유통 | A 50,000개(투자자1 → 투자자2) · B 12,000개(기관 X → 기관 Y) | [34](https://explorer.solana.com/tx/4m1r2RFLidN7DqjWvobiiGSsCGH3iedgsvNiB8e6DPiTf1K2vBQfAmKhBZNyshsakdbF5Cpbk9LEs2SdMqi4Zng9?cluster=devnet) · [35](https://explorer.solana.com/tx/3Pzd9yzi94cg6kQYvvsDY5oqx7B2z74Na7MKwu4h7eVETAT7Yvs8ECvgsL2JYZzfUEtWu4ZxAT9494Zhd1V6AVkY?cluster=devnet) |
 | 10 | 운항 | 리스료 3,600만원 입금·분배 | A 보유자 2,400만원 · B 보유자 1,200만원 | [36](https://explorer.solana.com/tx/2889scMwLvuSG7XHhPeSmjzvSh4KYtHGqSB1AD4ErzbpYJGKG5LfEfU6Rqr6jCuxtTQEqC1EknCMyTDz1PjkVNFJ?cluster=devnet) · [37](https://explorer.solana.com/tx/5gwT6xTvugV97sVfB39aBJS1SD92vMVKet2p7KLxsurhDQxLH1epdNNP7yHmwgJWLiVbfedGbyJX5e6wbthxJwCX?cluster=devnet) · [38](https://explorer.solana.com/tx/2XPQeBUwjYJwnGBbREuPWZXJh63R8MpdnBUL8DVXgN9UQnt7FFoh9TMo6U2Vi6mYSE3oVqq1HPsaNPEJ1PexxqWD?cluster=devnet) |
 | 11 | 운항 | 설치 하자 1.5억원(보상금 입금을 대금 반환으로 기록) | 초과담보가 흡수, 이전 제한 없음 · SEA 잔액 1.5억원 | [39](https://explorer.solana.com/tx/48iNG3iNFDqA6TftZJpt8UNMwhYodE4fE691UoYUt5cKTiPy9GETSjBoM4d5EYzgWHdYjrwevdph9LA5Fr4Jbp9W?cluster=devnet) |
@@ -227,7 +227,7 @@ flowchart LR
 |---|---|
 | 거래 | 49건 (전체 표: [`RUN.md`](runs/scrubber_2026-12-05/RUN.md)) |
 | SEA | 집행 20억원, 잔액 1.5억원(하자 보상금 반환분) |
-| 발행 | 18억원어치(A 12억원 · B 6억원), 대금은 리스사로 회수 |
+| 발행 | 발행액 18억원(A 12억원 · B 6억원), 대금은 리스사로 회수 |
 | 리스료 | 3,600만원씩 2회 수납·분배, 이연분 500만원 해소 뒤 지급 |
 | SEA 거절 (성공 거래로 기록) | 2건: 사유 6(증빙 없음), 사유 1(보류 중) |
 | 체인 거절 (실패 거래) | 2건: 오류 6015(원가 초과 발행), 오류 6021(제한된 몫 이전) |

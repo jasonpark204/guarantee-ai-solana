@@ -83,13 +83,13 @@
 
 | 번호 | 내용 | 결과 | 거래 |
 |--:|:--|:--|:--|
-| 31 | 발행 단위 A 발행 | A 120,000개(12억원어치) → 투자자1 · 발행 대금 12억원 리스사 회수 | [5YZ9vzDm…](https://explorer.solana.com/tx/5YZ9vzDmT3dqKDoexw3hSDdFtVb3zswRKdHwznsry9s6mGexg56VJF397wbxuDa4t9Pb39VmFgHyHKDXqj6ojPkf?cluster=devnet) |
+| 31 | 발행 단위 A 발행 | A 120,000개(발행액 12억원) → 투자자1 · 발행 대금 12억원 리스사 회수 | [5YZ9vzDm…](https://explorer.solana.com/tx/5YZ9vzDmT3dqKDoexw3hSDdFtVb3zswRKdHwznsry9s6mGexg56VJF397wbxuDa4t9Pb39VmFgHyHKDXqj6ojPkf?cluster=devnet) |
 
 **8단계. 발행 단위 B 60,000개(6억원) 발행, 기관 X 매수 → 확인된 원가를 넘는 추가 발행은 체인 거절**
 
 | 번호 | 내용 | 결과 | 거래 |
 |--:|:--|:--|:--|
-| 32 | 발행 단위 B 발행 | B 60,000개(6억원어치) → 기관 X · 발행 대금 누계 18억원 리스사 회수 | [553Me9DD…](https://explorer.solana.com/tx/553Me9DDdcYG9wfweuapSi3jz1BcFpNCTx1RQjDCXTNfs5daKCFKWt4NogpLonVvvVxj5yMhEktodg8GmHpPuHq?cluster=devnet) |
+| 32 | 발행 단위 B 발행 | B 60,000개(발행액 6억원) → 기관 X · 발행 대금 누계 18억원 리스사 회수 | [553Me9DD…](https://explorer.solana.com/tx/553Me9DDdcYG9wfweuapSi3jz1BcFpNCTx1RQjDCXTNfs5daKCFKWt4NogpLonVvvVxj5yMhEktodg8GmHpPuHq?cluster=devnet) |
 | 33 | 확인된 원가를 넘는 추가 발행 시도(설치 3억원) | 체인 거절(오류 6015) · 발행 없음 | [3SNwsHaH…](https://explorer.solana.com/tx/3SNwsHaHC4G1WvHhLibwcHQvuFb3ettCuX9ChFQFCMf8HkHuUEFpGMFsvY53nd6M47MLdfsvq8BFiYqTPiQUNG2M?cluster=devnet) |
 
 **9단계. 2차 유통: A 50,000개, B 12,000개 이전**
